@@ -63,4 +63,4 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 
 ## 6. Ainda não existe
 
-- Capas de filme, série e jogo, filtros, nota e favorito. O jogo na proporção da caixa entra junto com o primeiro item.
+- Capas de filme e jogo, filtros, nota e favorito. O jogo na proporção da caixa entra junto com o primeiro item.

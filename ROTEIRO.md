@@ -64,6 +64,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] Capas de 7 livros pela Open Library, com `<img>` e o ISBN, sem JavaScript
 - [x] Capas dos discos nas 17 músicas, pelo Cover Art Archive
 - [x] Ícone próprio e `manifest.webmanifest`, para instalar o site como app no celular
+- [x] 8 séries com pôster, pelo TVmaze
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
@@ -109,7 +110,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 ## Pendências de HTML (dá pra fazer a qualquer momento)
 
 - [ ] **Jogos:** adicionar o primeiro, e talvez um "top 3" com `<ol>` (lista numerada)
-- [ ] Cadastrar minhas séries e meus filmes
+- [ ] Cadastrar meus filmes e dizer quais séries já terminei
 - [ ] (Opcional) Uma seção "Sobre mim"
 - [ ] Formulário de "Adicionar" (`<form>`, `<input>`, `<button>`): fazer junto com a fase do JavaScript
 - [ ] Hábito: validar o HTML em validator.w3.org antes de cada fase nova

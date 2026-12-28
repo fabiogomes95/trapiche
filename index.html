@@ -92,7 +92,7 @@
     <ul class="menu">
       <!-- <li> = item de lista. <a href="#id"> = link que pula pra uma seção da própria página -->
       <li><a href="#livros">Livros</a> <span>15</span></li>
-      <li><a href="#series">Séries</a></li>
+      <li><a href="#series">Séries</a> <span>8</span></li>
       <li><a href="#filmes">Filmes</a></li>
       <li><a href="#jogos">Jogos</a></li>
       <li><a href="#musicas">Músicas</a> <span>17</span></li>
@@ -630,8 +630,197 @@
       <h2>Séries</h2>
 
       <div class="conteudo">
-        <!-- Para o primeiro item, copie o molde de Livros e troque os campos: Temporadas, Onde assisto, Gênero, Status. Depois apague esta frase. -->
-        <p class="vazio">Nenhuma série no catálogo ainda.</p>
+        <!--
+          Mesmo molde dos Livros. O que muda: name="series" e, no lugar do autor,
+          o canal onde a série estreou. "Temporadas" conta só as que já foram ao ar.
+          Os pôsteres e os dados vêm do TVmaze.
+        -->
+        <h3>Assistindo</h3>
+
+        <div class="prateleira">
+          <article class="obra andamento">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2026</span>
+                <h4>Harry Potter</h4>
+                <span class="canal">HBO Max</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Status</dt>
+                <dd>Assistindo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Aos 11 anos, Harry descobre que é bruxo e vai estudar em Hogwarts. A primeira temporada adapta A Pedra Filosofal.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>1</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra andamento">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2022</span>
+                <h4>O Senhor dos Anéis: Os Anéis de Poder</h4>
+                <span class="canal">Prime Video</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/650/1627263.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Status</dt>
+                <dd>Assistindo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Milhares de anos antes de Frodo, elfos, anões e humanos veem o mal voltar à Terra-média.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>3</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+
+        <h3>A favorita do mundo</h3>
+
+        <div class="prateleira">
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2011</span>
+                <h4>Game of Thrones</h4>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1245274.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Gênero</dt>
+                <dd>Fantasia, Drama</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Famílias nobres disputam o Trono de Ferro enquanto uma ameaça antiga desperta além da Muralha.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>8</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+
+        <h3>Também amo</h3>
+
+        <div class="prateleira">
+          <!-- Sem Status: falta eu dizer quais já terminei. -->
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2023</span>
+                <h4>The Last of Us</h4>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/563/1409008.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Gênero</dt>
+                <dd>Drama, Terror</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Num mundo destruído por um fungo, Joel precisa atravessar o país com Ellie, uma garota que pode ser a cura.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>2</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2016</span>
+                <h4>The Good Place</h4>
+                <span class="canal">NBC</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/395/989291.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Gênero</dt>
+                <dd>Comédia, Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Eleanor morre e vai parar no lugar bom por engano. Para ficar, tenta aprender a ser uma pessoa melhor.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>4</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2018</span>
+                <h4>A Maldição da Residência Hill</h4>
+                <span class="canal">Netflix</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1246083.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Gênero</dt>
+                <dd>Terror, Drama</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Irmãos adultos ainda carregam o que viveram na infância, numa casa mal-assombrada.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>1</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2022</span>
+                <h4>A Casa do Dragão</h4>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Gênero</dt>
+                <dd>Fantasia, Drama</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Quase dois séculos antes de Game of Thrones, a família Targaryen se divide numa guerra pelo trono.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>3</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2026</span>
+                <h4>O Cavaleiro dos Sete Reinos</h4>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/657/1644733.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados">
+                <dt>Gênero</dt>
+                <dd>Fantasia, Aventura</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Dunk, um cavaleiro andante sem fama, percorre Westeros com o pequeno escudeiro Egg.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>1</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
       </div>
     </section>
     <!-- ================= FIM DA SEÇÃO: SÉRIES ================== -->
@@ -1230,7 +1419,7 @@
       target="_blank" = abre numa aba nova, então quem visita não sai do seu site.
     -->
     <!-- Crédito de quem fornece as capas. -->
-    <p>Capas: <a href="https://openlibrary.org" target="_blank">Open Library</a> (livros) e <a href="https://coverartarchive.org" target="_blank">Cover Art Archive</a> (discos)</p>
+    <p>Capas: <a href="https://openlibrary.org" target="_blank">Open Library</a> (livros), <a href="https://www.tvmaze.com" target="_blank">TVmaze</a> (séries) e <a href="https://coverartarchive.org" target="_blank">Cover Art Archive</a> (discos)</p>
     <p><a href="https://github.com/fabiogomes95/trapiche" target="_blank">Código-fonte no GitHub</a></p>
   </footer>
 

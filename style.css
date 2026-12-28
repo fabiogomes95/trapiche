@@ -280,7 +280,7 @@ footer {
   font-size: 18px;
 }
 
-.ano, .autor {
+.ano, .autor, .canal {
   color: var(--apoio);
   font-family: var(--mono);
   font-size: 14px;
@@ -288,7 +288,7 @@ footer {
 }
 
 /* margin-top: auto = empurra o autor para o pé da ficha. */
-.capa .autor {
+.capa .autor, .capa .canal {
   margin-top: auto;
   padding-top: 12px;
 }
