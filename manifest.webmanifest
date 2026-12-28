@@ -1,7 +1,7 @@
 {
   "name": "Trapiche",
   "short_name": "Trapiche",
-  "description": "Livros, séries, filmes, jogos e músicas que o Fabio guarda.",
+  "description": "Trapiche é armazém de beira de cais. Neste aqui fica o que eu leio, vejo, ouço e jogo.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
