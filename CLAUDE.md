@@ -13,11 +13,27 @@ Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também �
 - Escolha de clima, cor e fonte é do Fabio. O Claude propõe, ele decide.
 - Um pedaço por vez: cada passo ensina uma coisa nova.
 
+## Páginas e divisórias
+- `index.html` é o painel: em andamento, Favoritos e Catálogo. As fichas moram em `livros.html`, `series.html`, `filmes.html`, `jogos.html` e `musicas.html`.
+- As divisórias são padrão, nesta ordem. **Não inventar outros nomes:**
+
+| Página | Em andamento | Para depois | Concluído | |
+| --- | --- | --- | --- | --- |
+| Livros | Lendo | Quero ler | Lidos | Favoritos |
+| Séries | Assistindo | Quero ver | Vistos | Favoritos |
+| Filmes | | Quero ver | Vistos | Favoritos |
+| Jogos | Jogando | Quero jogar | Jogados | Favoritos |
+| Músicas | Ouvindo | Quero ouvir | Ouvidos | Favoritos |
+
+- Divisória sem item não aparece.
+- Menu, `<head>` e rodapé se repetem nas seis páginas: mudou em uma, mude em todas.
+
 ## Código
 - Recuo de 2 espaços. Comentários em português, explicando o que é, para que serve e quando usar.
-- Seção `<h2>`, grupo `<h3>`, obra `<h4>`. Cada obra é um `<article>` com `<details>`: ano, título e autor no `<summary>`, o resto numa `<dl>`.
-- Item novo ou removido: atualizar a contagem no `<nav>`.
-- `id` sem acento e sem espaço. Seção nova ganha link no `<nav>`.
+- Página `<h1>`, divisória `<h2>`, obra `<h3>`. Cada obra é um `<article>` com `<details>`: ano, título e autor no `<summary>`, o resto numa `<dl>`.
+- Item novo, removido ou que mudou de divisória: atualizar também o `index.html` (capa e contagem do Catálogo).
+- O `id` da obra fica na `<dl>`, para o link do início abrir a ficha.
+- `id` sem acento e sem espaço. Página nova ganha link no `<nav>`.
 - CSS só no `style.css`. Nada de `style=""` no HTML, `!important` ou cor fora dos tokens.
 - Classe com nome do que a coisa é (`ficha`, `menu`), não de como parece (`caixa-azul`).
 

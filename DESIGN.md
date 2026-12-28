@@ -31,10 +31,9 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 
 | Papel | Fonte | Tamanho |
 | --- | --- | --- |
-| Nome do site | Literata 600 | 40px, 56px no desktop |
-| Seção | Literata 600 | 28px |
-| Grupo | Literata 600 | 20px |
-| Título de obra | Literata 600 | 18px |
+| Título da página | Literata 600 | 40px, 56px no desktop |
+| Divisória | Literata 600 | 28px |
+| Título de obra e índice | Literata 600 | 18px |
 | Texto e resumo | Literata 400 | 17px / 1,55 |
 | Metadado e índice | IBM Plex Mono 400 | 14px / 1,5 |
 
@@ -47,11 +46,13 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 - Escala: 4, 8, 12, 16, 24, 32, 48, 64 e 96px.
 - Página até 1120px. Texto até 65 caracteres por linha.
 - Canto reto no site inteiro. Sem sombra.
-- O CSS começa pelo celular. A partir de 800px, o título da seção vai para a coluna da esquerda.
+- O CSS começa pelo celular. A partir de 800px, o título da divisória vai para a coluna da esquerda.
 
 ## 5. Peças
 
-- **Índice (`.menu`):** links em texto corrido, com a contagem. O número é escrito à mão até a fase do JavaScript.
+- **Menu (`.menu`):** links em texto corrido, iguais nas seis páginas. A página atual perde o sublinhado.
+- **Início:** divisórias em andamento, Favoritos e Catálogo. Cada capa leva à ficha aberta.
+- **Catálogo (`.indice`):** sumário com a quantidade por divisória. O número é escrito à mão até a fase do JavaScript.
 - **Prateleira (`.prateleira`):** livros, filmes e séries, em 2:3. A ficha aberta ocupa a linha inteira.
 - **Capa (`.capa img`):** fica por cima da ficha escrita, inteira e apoiada na base. Se a imagem falhar, a ficha aparece.
 - **Em andamento (`.andamento`):** borda no acento, sempre com o grupo ou o status em texto.
@@ -59,7 +60,7 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 - **Ficha aberta (`.dados`):** rótulo e valor lado a lado, com o status primeiro.
 - **Ícone (`icones/icone.svg`):** o "T" do título em tinta escura sobre a cartolina, com um traço azul. Sem desenho de prédio ou livro. Mudou o SVG, gere os PNG de novo.
 - **Vazio (`.vazio`):** uma frase.
-- Abrir e fechar é `<details>` nativo. Só uma ficha por grupo fica aberta.
+- Abrir e fechar é `<details>` nativo. Só uma ficha por página fica aberta.
 
 ## 6. Ainda não existe
 

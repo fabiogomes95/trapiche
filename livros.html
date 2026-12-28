@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<!-- As tags do <head>, do menu e do rodapé estão explicadas no index.html. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Os livros que estou lendo, quero ler e já li.">
+  <title>Livros | Trapiche</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#E6E9E5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E2321" media="(prefers-color-scheme: dark)">
+</head>
+<body id="topo">
+
+  <nav>
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="livros.html" aria-current="page">Livros</a></li>
+      <li><a href="series.html">Séries</a></li>
+      <li><a href="filmes.html">Filmes</a></li>
+      <li><a href="jogos.html">Jogos</a></li>
+      <li><a href="musicas.html">Músicas</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Livros</h1>
+  </header>
+
+  <main>
+
+    <!--
+      Cada divisória é uma <section> com o seu <h2>. A ordem é sempre a mesma:
+      Lendo, Quero ler, Lidos, Favoritos.
+      Divisória sem nada dentro não aparece: crie quando tiver o primeiro item.
+    -->
+    <section>
+      <h2>Lendo</h2>
+
+      <div class="conteudo">
+        <!--
+          Cada livro é um <article>: um conteúdo que faz sentido SOZINHO, mesmo
+          recortado e colado em outro site.
+          <details> = bloco que abre e fecha sem JavaScript. Como todos têm o mesmo
+          name="livros", o navegador deixa só um aberto por vez.
+          O id fica na ficha (<dl>): quando um link aponta para ele, o navegador
+          abre a ficha sozinho. É assim que a capa do início traz você até aqui.
+          "andamento" é uma segunda classe: acende a borda azul.
+        -->
+        <div class="prateleira">
+          <article class="obra andamento">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1937</span>
+                <h3>Capitães da Areia</h3>
+                <span class="autor">Jorge Amado</span>
+              </summary>
+              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
+              <dl class="dados" id="capitaes-da-areia">
+                <dt>Status</dt>
+                <dd>Lendo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Em Salvador, um bando de meninos de rua vive de furtos, dorme num trapiche abandonado e cuida uns dos outros.</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra andamento">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1999</span>
+                <h3>As Vantagens de Ser Invisível</h3>
+                <span class="autor">Stephen Chbosky</span>
+              </summary>
+              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
+              <dl class="dados" id="as-vantagens-de-ser-invisivel">
+                <dt>Status</dt>
+                <dd>Lendo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance epistolar</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Em cartas para um amigo que não conhece, Charlie conta o primeiro ano do ensino médio, entre amizades novas, livros, música e lembranças difíceis.</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra andamento">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1956</span>
+                <h3>Grande Sertão: Veredas</h3>
+                <span class="autor">João Guimarães Rosa</span>
+              </summary>
+              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
+              <dl class="dados" id="grande-sertao-veredas">
+                <dt>Status</dt>
+                <dd>Lendo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Riobaldo, ex-jagunço, conta a um visitante a vida no sertão: as guerras, a dúvida sobre um pacto com o diabo e o amor por Diadorim.</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quero ler</h2>
+
+      <div class="conteudo">
+        <p>Os livros que o Charlie lê em <cite>As Vantagens de Ser Invisível</cite>.</p>
+        <!-- <cite> = título de uma obra citada (livro, filme, disco). -->
+
+        <!--
+          O ISBN é o "CPF" do livro: cada edição tem o seu. É por ele que a capa aparece.
+          O ano é o da obra original. As páginas são as da edição brasileira.
+        -->
+        <div class="prateleira">
+          <article class="obra">
+            <details name="livros">
+              <!--
+                <summary> = a parte que fica sempre à vista e que abre a ficha.
+                Aqui ela é a "capa": enquanto não há imagem, ano, título e autor
+                ocupam o lugar dela. <span> = pedaço de texto sem significado próprio,
+                usado só para o CSS conseguir pegar o ano e o autor separados.
+              -->
+              <summary class="capa">
+                <span class="ano">1960</span>
+                <h3>O Sol é para Todos</h3>
+                <span class="autor">Harper Lee</span>
+                <!--
+                  <img> = imagem. O src é o endereço dela: aqui, a Open Library acha a capa
+                  pelo ISBN. default=false = "se não tiver a capa, dê erro", e aí a ficha
+                  escrita, que está por baixo, continua aparecendo.
+                  alt = descrição para quem não vê a imagem. Fica vazio porque o título
+                  e o autor já estão escritos logo acima.
+                  loading="lazy" = só baixa quando a imagem está perto de aparecer.
+                -->
+                <img src="https://covers.openlibrary.org/b/isbn/9788503009492-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <!--
+                <dl> = "description list" (lista de descrição): pares de rótulo e valor.
+                  <dt> = o rótulo, o NOME do campo   (description term)
+                  <dd> = o valor daquele campo       (description details)
+
+                REGRA: cada informação diferente ganha o SEU PRÓPRIO <dt>.
+                Um <dt> com vários <dd> só serve quando os valores são do MESMO campo
+                (ex: Gênero → Fantasia, Aventura). Os dois pontos (:) somem, porque a
+                estrutura já diz quem é rótulo e quem é valor.
+
+                Status vem primeiro porque é seu. O resto a API vai conseguir trazer.
+              -->
+              <dl class="dados" id="o-sol-e-para-todos">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">No sul dos Estados Unidos dos anos 1930, a menina Scout vê o pai, advogado, defender um homem negro acusado injustamente.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Beatriz Horta</dd>
+
+                <dt>Editora</dt>
+                <dd>José Olympio</dd>
+
+                <dt>Páginas</dt>
+                <dd>350</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788503009492</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1920</span>
+                <h3>Este Lado do Paraíso</h3>
+                <span class="autor">F. Scott Fitzgerald</span>
+              </summary>
+              <dl class="dados" id="este-lado-do-paraiso">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">A juventude de Amory Blaine, entre a universidade, os amores e a desilusão de uma geração marcada pela guerra.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Brenno Silveira</dd>
+
+                <dt>Editora</dt>
+                <dd>BestBolso</dd>
+
+                <dt>Páginas</dt>
+                <dd>352</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788577993017</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1925</span>
+                <h3>O Grande Gatsby</h3>
+                <span class="autor">F. Scott Fitzgerald</span>
+                <img src="https://covers.openlibrary.org/b/isbn/9788563560292-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="o-grande-gatsby">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Nick Carraway conta a história do vizinho milionário e misterioso que dá festas enormes por causa de um amor antigo.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Vanessa Barbara</dd>
+
+                <dt>Editora</dt>
+                <dd>Penguin-Companhia</dd>
+
+                <dt>Páginas</dt>
+                <dd>256</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788563560292</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1911</span>
+                <h3>Peter Pan</h3>
+                <span class="autor">J. M. Barrie</span>
+                <img src="https://covers.openlibrary.org/b/isbn/9788537808900-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="peter-pan">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Wendy e os irmãos voam para a Terra do Nunca com o menino que se recusa a crescer.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Julia Romeu</dd>
+
+                <dt>Editora</dt>
+                <dd>Clássicos Zahar</dd>
+
+                <dt>Páginas</dt>
+                <dd>224</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788537808900</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1959</span>
+                <h3>Uma Ilha de Paz</h3>
+                <span class="autor">John Knowles</span>
+              </summary>
+              <!-- Falta a Tradução: não achei o nome do tradutor. Conferir na folha de rosto do exemplar. -->
+              <dl class="dados" id="uma-ilha-de-paz">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance de formação</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Amizade e rivalidade entre dois alunos de um internato durante a Segunda Guerra Mundial.</dd>
+
+                <dt>Editora</dt>
+                <dd>Record (1979, só em sebo)</dd>
+
+                <dt>Páginas</dt>
+                <dd>160</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1951</span>
+                <h3>O Apanhador no Campo de Centeio</h3>
+                <span class="autor">J. D. Salinger</span>
+                <img src="https://covers.openlibrary.org/b/isbn/9786580309030-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="o-apanhador-no-campo-de-centeio">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance de formação</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Expulso de mais uma escola, Holden Caulfield passa uns dias vagando sozinho por Nova York.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Caetano W. Galindo</dd>
+
+                <dt>Editora</dt>
+                <dd>Todavia</dd>
+
+                <dt>Páginas</dt>
+                <dd>256</dd>
+
+                <dt>ISBN</dt>
+                <dd>9786580309030</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1957</span>
+                <h3>On the Road: Pé na Estrada</h3>
+                <span class="autor">Jack Kerouac</span>
+              </summary>
+              <dl class="dados" id="on-the-road-pe-na-estrada">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Sal Paradise e Dean Moriarty cruzam os Estados Unidos atrás de liberdade, jazz e aventura.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Eduardo Bueno</dd>
+
+                <dt>Editora</dt>
+                <dd>L&amp;PM</dd>
+
+                <dt>Páginas</dt>
+                <dd>384</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788525432322</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1959</span>
+                <h3>Almoço Nu</h3>
+                <span class="autor">William S. Burroughs</span>
+              </summary>
+              <dl class="dados" id="almoco-nu">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance experimental</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Episódios soltos e alucinados na vida de William Lee, um viciado em fuga.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Daniel Pellizzari</dd>
+
+                <dt>Editora</dt>
+                <dd>Companhia das Letras</dd>
+
+                <dt>Páginas</dt>
+                <dd>368</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788535927078</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1854</span>
+                <h3>Walden</h3>
+                <span class="autor">Henry David Thoreau</span>
+                <img src="https://covers.openlibrary.org/b/isbn/9788525420602-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="walden">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Ensaio</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">O autor conta os dois anos em que viveu com o mínimo numa cabana à beira de um lago.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Denise Bottmann</dd>
+
+                <dt>Editora</dt>
+                <dd>L&amp;PM</dd>
+
+                <dt>Páginas</dt>
+                <dd>336</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788525420602</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">Cerca de 1600</span>
+                <h3>Hamlet</h3>
+                <span class="autor">William Shakespeare</span>
+                <img src="https://covers.openlibrary.org/b/isbn/9788582850145-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="hamlet">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Teatro, Tragédia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">O príncipe da Dinamarca tenta vingar a morte do pai, assassinado pelo próprio irmão.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Lawrence Flores Pereira</dd>
+
+                <dt>Editora</dt>
+                <dd>Penguin-Companhia</dd>
+
+                <dt>Páginas</dt>
+                <dd>320</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788582850145</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1942</span>
+                <h3>O Estrangeiro</h3>
+                <span class="autor">Albert Camus</span>
+                <img src="https://covers.openlibrary.org/b/isbn/9788501014863-L.jpg?default=false" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="o-estrangeiro">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Meursault, indiferente a quase tudo, comete um crime e é julgado também pelo jeito de ser.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Valerie Rumjanek</dd>
+
+                <dt>Editora</dt>
+                <dd>Record</dd>
+
+                <dt>Páginas</dt>
+                <dd>128</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788501014863</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1943</span>
+                <h3>A Nascente</h3>
+                <span class="autor">Ayn Rand</span>
+              </summary>
+              <dl class="dados" id="a-nascente">
+                <dt>Status</dt>
+                <dd>Quero ler</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">O arquiteto Howard Roark prefere perder tudo a abrir mão das próprias ideias.</dd>
+
+                <dt>Tradução</dt>
+                <dd>Márcio Stockler</dd>
+
+                <dt>Editora</dt>
+                <dd>Vide Editorial</dd>
+
+                <dt>Páginas</dt>
+                <dd>929</dd>
+
+                <dt>ISBN</dt>
+                <dd>9788595070646</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026, Fabio Gomes da Silva. Todos os direitos reservados.</small></p>
+    <p><a href="#topo">Voltar ao topo</a></p>
+    <!-- Crédito de quem fornece as capas. -->
+    <p>Capas: <a href="https://openlibrary.org" target="_blank">Open Library</a></p>
+    <p><a href="https://github.com/fabiogomes95/trapiche" target="_blank">Código-fonte no GitHub</a></p>
+  </footer>
+
+</body>
+</html>

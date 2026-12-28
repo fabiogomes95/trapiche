@@ -61,7 +61,30 @@
 <!--
   <body> = o "corpo" da página. TUDO que aparece na tela fica aqui dentro.
 -->
-<body>
+<body id="topo">
+
+  <!--
+    <nav> = bloco de navegação. É igual em todas as páginas.
+    Mudou o menu aqui? Mude nas seis. (Na fase do JavaScript isso fica automático.)
+  -->
+  <nav>
+    <!--
+      <ul> = lista não ordenada (sem números). É o padrão para menus: cada link vira um <li>.
+      <a href="livros.html"> = link para outra PÁGINA, um arquivo da mesma pasta.
+      <a href="#topo"> = link para um id da MESMA página.
+      <a href="livros.html#walden"> = os dois juntos: abre a página e vai até o id.
+      aria-current="page" = "você está aqui". Avisa o leitor de tela, e o CSS
+      usa para tirar o sublinhado.
+    -->
+    <ul class="menu">
+      <li><a href="index.html" aria-current="page">Início</a></li>
+      <li><a href="livros.html">Livros</a></li>
+      <li><a href="series.html">Séries</a></li>
+      <li><a href="filmes.html">Filmes</a></li>
+      <li><a href="jogos.html">Jogos</a></li>
+      <li><a href="musicas.html">Músicas</a></li>
+    </ul>
+  </nav>
 
   <!--
     <header> = cabeçalho do site. Fica no topo e geralmente contém
@@ -71,1321 +94,137 @@
   <header>
     <!-- <h1> = título principal da página. Só deve existir UM <h1> por página. -->
     <!-- Trapiche = o armazém no cais onde os Capitães da Areia dormem e guardam o que é deles. -->
-    <!-- id="topo" = destino do link "Voltar ao topo" lá do rodapé -->
-    <h1 id="topo">Trapiche</h1>
+    <h1>Trapiche</h1>
 
     <!-- <p> = parágrafo simples, aqui usado como subtítulo/descrição curta -->
     <p>Trapiche é armazém de beira de cais. Neste aqui fica o que eu leio, vejo, ouço e jogo.</p>
   </header>
 
   <!--
-    <nav> = bloco de navegação. Normalmente contém uma lista de links
-    para as outras seções/páginas do site.
-  -->
-  <nav>
-    <!--
-      <ul> = lista não ordenada (sem números).
-      É o padrão pra menus de navegação: cada link vira um <li>.
-    -->
-    <!-- class = apelido que o CSS usa para achar o elemento. Pode repetir na página; o id, não. -->
-    <!-- <span> com a contagem: escrita à mão por enquanto. Mudou a lista, mude o número. -->
-    <ul class="menu">
-      <!-- <li> = item de lista. <a href="#id"> = link que pula pra uma seção da própria página -->
-      <li><a href="#livros">Livros</a> <span>15</span></li>
-      <li><a href="#series">Séries</a> <span>8</span></li>
-      <li><a href="#filmes">Filmes</a></li>
-      <li><a href="#jogos">Jogos</a></li>
-      <li><a href="#musicas">Músicas</a> <span>17</span></li>
-    </ul>
-  </nav>
-
-  <!--
     <main> = o conteúdo PRINCIPAL da página, aquilo que é único dela.
-    Header, nav e footer ficam fora porque se repetem em qualquer página.
-    Também só deve existir UM <main> por página.
+    Só deve existir UM <main> por página.
   -->
   <main>
 
-    <!-- ===================== SEÇÃO: LIVROS ===================== -->
-
     <!--
-      <section> = um bloco temático da página (um "capítulo").
-      id="livros" é o NOME dessa seção. Lembra do link <a href="#livros"> lá no menu?
-      O # aponta pra este id. Clicou no link, a página rola até aqui.
-      ATENÇÃO: o id tem que ser idêntico ao do href (sem o #), e não pode repetir na página.
+      O início mostra o que está em andamento e os favoritos. Cada capa é um link
+      para a ficha completa, que mora na página da mídia.
+      Por enquanto é copiado à mão: terminou um livro? Tire daqui e mude em livros.html.
     -->
-    <section id="livros">
-
-      <!--
-        <h2> = subtítulo, um nível abaixo do <h1>.
-        Pensa num livro: h1 = título do livro, h2 = capítulos, h3 = subcapítulos.
-        Não pule níveis só por causa do tamanho da letra: o tamanho é com o CSS.
-      -->
-      <h2>Livros</h2>
-
-      <!--
-        <div> = caixa sem significado. Só serve para agrupar coisas para o CSS.
-        Aqui ela separa o conteúdo do título: em tela larga, o título fica na
-        coluna da esquerda e esta caixa, na da direita.
-      -->
-      <div class="conteudo">
-        <!-- <h3> = um grupo dentro da seção. Quando você terminar um livro, crie o grupo "Lidos". -->
-        <h3>Lendo</h3>
-
-        <div class="prateleira">
-          <!-- Um elemento pode ter duas classes, separadas por espaço. "andamento" acende o azul. -->
-          <article class="obra andamento">
-            <details name="livros">
-              <summary class="capa">
-                <span class="ano">1937</span>
-                <h4>Capitães da Areia</h4>
-                <span class="autor">Jorge Amado</span>
-              </summary>
-              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
-              <dl class="dados">
-                <dt>Status</dt>
-                <dd>Lendo</dd>
-
-                <dt>Gênero</dt>
-                <dd>Romance</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Em Salvador, um bando de meninos de rua vive de furtos, dorme num trapiche abandonado e cuida uns dos outros.</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra andamento">
-            <details name="livros">
-              <summary class="capa">
-                <span class="ano">1999</span>
-                <h4>As Vantagens de Ser Invisível</h4>
-                <span class="autor">Stephen Chbosky</span>
-              </summary>
-              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
-              <dl class="dados">
-                <dt>Status</dt>
-                <dd>Lendo</dd>
-
-                <dt>Gênero</dt>
-                <dd>Romance epistolar</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Em cartas para um amigo que não conhece, Charlie conta o primeiro ano do ensino médio, entre amizades novas, livros, música e lembranças difíceis.</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra andamento">
-            <details name="livros">
-              <summary class="capa">
-                <span class="ano">1956</span>
-                <h4>Grande Sertão: Veredas</h4>
-                <span class="autor">João Guimarães Rosa</span>
-              </summary>
-              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
-              <dl class="dados">
-                <dt>Status</dt>
-                <dd>Lendo</dd>
-
-                <dt>Gênero</dt>
-                <dd>Romance</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Riobaldo, ex-jagunço, conta a um visitante a vida no sertão: as guerras, a dúvida sobre um pacto com o diabo e o amor por Diadorim.</dd>
-              </dl>
-            </details>
-          </article>
-        </div>
-
-        <h3>Quero ler</h3>
-        <p>Os livros que o Charlie lê em <cite>As Vantagens de Ser Invisível</cite>.</p>
-        <!-- <cite> = título de uma obra citada (livro, filme, disco). -->
-
-        <!--
-          Cada livro é um <article>: um conteúdo que faz sentido SOZINHO, mesmo
-          recortado e colado em outro site.
-          <details> = bloco que abre e fecha sem JavaScript. Como todos têm o mesmo
-          name="livros", o navegador deixa só um aberto por vez.
-
-          O ISBN é o "CPF" do livro: cada edição tem o seu. Serve para comprar a
-          edição certa e, na fase da API, para buscar a capa.
-          O ano é o da obra original. As páginas são as da edição brasileira.
-        -->
-        <div class="prateleira">
-        <article class="obra">
-          <details name="livros">
-            <!--
-              <summary> = a parte que fica sempre à vista e que abre a ficha.
-              Aqui ela é a "capa": enquanto não há imagem, ano, título e autor
-              ocupam o lugar dela. <span> = pedaço de texto sem significado próprio,
-              usado só para o CSS conseguir pegar o ano e o autor separados.
-            -->
-            <summary class="capa">
-              <span class="ano">1960</span>
-              <h4>O Sol é para Todos</h4>
-              <span class="autor">Harper Lee</span>
-              <!--
-                <img> = imagem. O src é o endereço dela: aqui, a Open Library acha a capa
-                pelo ISBN. default=false = "se não tiver a capa, dê erro", e aí a ficha
-                escrita, que está por baixo, continua aparecendo.
-                alt = descrição para quem não vê a imagem. Fica vazio porque o título
-                e o autor já estão escritos logo acima.
-                loading="lazy" = só baixa quando a imagem está perto de aparecer.
-              -->
-              <img src="https://covers.openlibrary.org/b/isbn/9788503009492-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <!--
-              <dl> = "description list" (lista de descrição): pares de rótulo e valor.
-                <dt> = o rótulo, o NOME do campo   (description term)
-                <dd> = o valor daquele campo       (description details)
-
-              REGRA: cada informação diferente ganha o SEU PRÓPRIO <dt>.
-              Um <dt> com vários <dd> só serve quando os valores são do MESMO campo
-              (ex: Gênero → Fantasia, Aventura). Os dois pontos (:) somem, porque a
-              estrutura já diz quem é rótulo e quem é valor.
-
-              Status vem primeiro porque é seu. O resto a API vai conseguir trazer.
-            -->
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">No sul dos Estados Unidos dos anos 1930, a menina Scout vê o pai, advogado, defender um homem negro acusado injustamente.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Beatriz Horta</dd>
-
-              <dt>Editora</dt>
-              <dd>José Olympio</dd>
-
-              <dt>Páginas</dt>
-              <dd>350</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788503009492</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1920</span>
-              <h4>Este Lado do Paraíso</h4>
-              <span class="autor">F. Scott Fitzgerald</span>
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">A juventude de Amory Blaine, entre a universidade, os amores e a desilusão de uma geração marcada pela guerra.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Brenno Silveira</dd>
-
-              <dt>Editora</dt>
-              <dd>BestBolso</dd>
-
-              <dt>Páginas</dt>
-              <dd>352</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788577993017</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1925</span>
-              <h4>O Grande Gatsby</h4>
-              <span class="autor">F. Scott Fitzgerald</span>
-              <img src="https://covers.openlibrary.org/b/isbn/9788563560292-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Nick Carraway conta a história do vizinho milionário e misterioso que dá festas enormes por causa de um amor antigo.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Vanessa Barbara</dd>
-
-              <dt>Editora</dt>
-              <dd>Penguin-Companhia</dd>
-
-              <dt>Páginas</dt>
-              <dd>256</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788563560292</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1911</span>
-              <h4>Peter Pan</h4>
-              <span class="autor">J. M. Barrie</span>
-              <img src="https://covers.openlibrary.org/b/isbn/9788537808900-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Fantasia</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Wendy e os irmãos voam para a Terra do Nunca com o menino que se recusa a crescer.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Julia Romeu</dd>
-
-              <dt>Editora</dt>
-              <dd>Clássicos Zahar</dd>
-
-              <dt>Páginas</dt>
-              <dd>224</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788537808900</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1959</span>
-              <h4>Uma Ilha de Paz</h4>
-              <span class="autor">John Knowles</span>
-            </summary>
-            <!-- Falta a Tradução: não achei o nome do tradutor. Conferir na folha de rosto do exemplar. -->
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance de formação</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Amizade e rivalidade entre dois alunos de um internato durante a Segunda Guerra Mundial.</dd>
-
-              <dt>Editora</dt>
-              <dd>Record (1979, só em sebo)</dd>
-
-              <dt>Páginas</dt>
-              <dd>160</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1951</span>
-              <h4>O Apanhador no Campo de Centeio</h4>
-              <span class="autor">J. D. Salinger</span>
-              <img src="https://covers.openlibrary.org/b/isbn/9786580309030-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance de formação</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Expulso de mais uma escola, Holden Caulfield passa uns dias vagando sozinho por Nova York.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Caetano W. Galindo</dd>
-
-              <dt>Editora</dt>
-              <dd>Todavia</dd>
-
-              <dt>Páginas</dt>
-              <dd>256</dd>
-
-              <dt>ISBN</dt>
-              <dd>9786580309030</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1957</span>
-              <h4>On the Road: Pé na Estrada</h4>
-              <span class="autor">Jack Kerouac</span>
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Sal Paradise e Dean Moriarty cruzam os Estados Unidos atrás de liberdade, jazz e aventura.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Eduardo Bueno</dd>
-
-              <dt>Editora</dt>
-              <dd>L&amp;PM</dd>
-
-              <dt>Páginas</dt>
-              <dd>384</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788525432322</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1959</span>
-              <h4>Almoço Nu</h4>
-              <span class="autor">William S. Burroughs</span>
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance experimental</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Episódios soltos e alucinados na vida de William Lee, um viciado em fuga.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Daniel Pellizzari</dd>
-
-              <dt>Editora</dt>
-              <dd>Companhia das Letras</dd>
-
-              <dt>Páginas</dt>
-              <dd>368</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788535927078</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1854</span>
-              <h4>Walden</h4>
-              <span class="autor">Henry David Thoreau</span>
-              <img src="https://covers.openlibrary.org/b/isbn/9788525420602-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Ensaio</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">O autor conta os dois anos em que viveu com o mínimo numa cabana à beira de um lago.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Denise Bottmann</dd>
-
-              <dt>Editora</dt>
-              <dd>L&amp;PM</dd>
-
-              <dt>Páginas</dt>
-              <dd>336</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788525420602</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">Cerca de 1600</span>
-              <h4>Hamlet</h4>
-              <span class="autor">William Shakespeare</span>
-              <img src="https://covers.openlibrary.org/b/isbn/9788582850145-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Teatro, Tragédia</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">O príncipe da Dinamarca tenta vingar a morte do pai, assassinado pelo próprio irmão.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Lawrence Flores Pereira</dd>
-
-              <dt>Editora</dt>
-              <dd>Penguin-Companhia</dd>
-
-              <dt>Páginas</dt>
-              <dd>320</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788582850145</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1942</span>
-              <h4>O Estrangeiro</h4>
-              <span class="autor">Albert Camus</span>
-              <img src="https://covers.openlibrary.org/b/isbn/9788501014863-L.jpg?default=false" alt="" loading="lazy">
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">Meursault, indiferente a quase tudo, comete um crime e é julgado também pelo jeito de ser.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Valerie Rumjanek</dd>
-
-              <dt>Editora</dt>
-              <dd>Record</dd>
-
-              <dt>Páginas</dt>
-              <dd>128</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788501014863</dd>
-            </dl>
-          </details>
-        </article>
-        <article class="obra">
-          <details name="livros">
-            <summary class="capa">
-              <span class="ano">1943</span>
-              <h4>A Nascente</h4>
-              <span class="autor">Ayn Rand</span>
-            </summary>
-            <dl class="dados">
-              <dt>Status</dt>
-              <dd>Quero ler</dd>
-
-              <dt>Gênero</dt>
-              <dd>Romance</dd>
-
-              <dt>Resumo</dt>
-              <dd class="resumo">O arquiteto Howard Roark prefere perder tudo a abrir mão das próprias ideias.</dd>
-
-              <dt>Tradução</dt>
-              <dd>Márcio Stockler</dd>
-
-              <dt>Editora</dt>
-              <dd>Vide Editorial</dd>
-
-              <dt>Páginas</dt>
-              <dd>929</dd>
-
-              <dt>ISBN</dt>
-              <dd>9788595070646</dd>
-            </dl>
-          </details>
-        </article>
-        </div>
-      </div>
-
-    </section>
-    <!-- ================= FIM DA SEÇÃO: LIVROS ================== -->
-
-    <!-- ===================== SEÇÃO: SÉRIES ===================== -->
-
-    <!--
-      Mesma ideia da seção de Livros: um <section> com id igual ao link do menu.
-      Repare: id="series" SEM acento. Acento e espaço em id dão dor de cabeça,
-      então o padrão é usar só letras minúsculas, números e hífen (ex: "minhas-series").
-    -->
-    <section id="series">
-      <h2>Séries</h2>
+    <section>
+      <h2>Lendo</h2>
 
       <div class="conteudo">
-        <!--
-          Mesmo molde dos Livros. O que muda: name="series" e, no lugar do autor,
-          o canal onde a série estreou. "Temporadas" conta só as que já foram ao ar.
-          Os pôsteres e os dados vêm do TVmaze.
-        -->
-        <h3>Assistindo</h3>
-
         <div class="prateleira">
-          <article class="obra andamento">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2026</span>
-                <h4>Harry Potter</h4>
-                <span class="canal">HBO Max</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Status</dt>
-                <dd>Assistindo</dd>
+          <a class="capa andamento" href="livros.html#capitaes-da-areia">
+            <span class="ano">1937</span>
+            <h3>Capitães da Areia</h3>
+            <span class="autor">Jorge Amado</span>
+          </a>
 
-                <dt>Gênero</dt>
-                <dd>Fantasia</dd>
+          <a class="capa andamento" href="livros.html#as-vantagens-de-ser-invisivel">
+            <span class="ano">1999</span>
+            <h3>As Vantagens de Ser Invisível</h3>
+            <span class="autor">Stephen Chbosky</span>
+          </a>
 
-                <dt>Resumo</dt>
-                <dd class="resumo">Aos 11 anos, Harry descobre que é bruxo e vai estudar em Hogwarts. A primeira temporada adapta A Pedra Filosofal.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>1</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra andamento">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2022</span>
-                <h4>O Senhor dos Anéis: Os Anéis de Poder</h4>
-                <span class="canal">Prime Video</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/650/1627263.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Status</dt>
-                <dd>Assistindo</dd>
-
-                <dt>Gênero</dt>
-                <dd>Fantasia</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Milhares de anos antes de Frodo, elfos, anões e humanos veem o mal voltar à Terra-média.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>3</dd>
-              </dl>
-            </details>
-          </article>
-        </div>
-
-        <h3>A favorita do mundo</h3>
-
-        <div class="prateleira">
-          <article class="obra">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2011</span>
-                <h4>Game of Thrones</h4>
-                <span class="canal">HBO</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1245274.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Gênero</dt>
-                <dd>Fantasia, Drama</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Famílias nobres disputam o Trono de Ferro enquanto uma ameaça antiga desperta além da Muralha.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>8</dd>
-              </dl>
-            </details>
-          </article>
-        </div>
-
-        <h3>Também amo</h3>
-
-        <div class="prateleira">
-          <!-- Sem Status: falta eu dizer quais já terminei. -->
-          <article class="obra">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2023</span>
-                <h4>The Last of Us</h4>
-                <span class="canal">HBO</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/563/1409008.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Gênero</dt>
-                <dd>Drama, Terror</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Num mundo destruído por um fungo, Joel precisa atravessar o país com Ellie, uma garota que pode ser a cura.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>2</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2016</span>
-                <h4>The Good Place</h4>
-                <span class="canal">NBC</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/395/989291.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Gênero</dt>
-                <dd>Comédia, Fantasia</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Eleanor morre e vai parar no lugar bom por engano. Para ficar, tenta aprender a ser uma pessoa melhor.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>4</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2018</span>
-                <h4>A Maldição da Residência Hill</h4>
-                <span class="canal">Netflix</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1246083.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Gênero</dt>
-                <dd>Terror, Drama</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Irmãos adultos ainda carregam o que viveram na infância, numa casa mal-assombrada.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>1</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2022</span>
-                <h4>A Casa do Dragão</h4>
-                <span class="canal">HBO</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Gênero</dt>
-                <dd>Fantasia, Drama</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Quase dois séculos antes de Game of Thrones, a família Targaryen se divide numa guerra pelo trono.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>3</dd>
-              </dl>
-            </details>
-          </article>
-
-          <article class="obra">
-            <details name="series">
-              <summary class="capa">
-                <span class="ano">2026</span>
-                <h4>O Cavaleiro dos Sete Reinos</h4>
-                <span class="canal">HBO</span>
-                <img src="https://static.tvmaze.com/uploads/images/original_untouched/657/1644733.jpg" alt="" loading="lazy">
-              </summary>
-              <dl class="dados">
-                <dt>Gênero</dt>
-                <dd>Fantasia, Aventura</dd>
-
-                <dt>Resumo</dt>
-                <dd class="resumo">Dunk, um cavaleiro andante sem fama, percorre Westeros com o pequeno escudeiro Egg.</dd>
-
-                <dt>Temporadas</dt>
-                <dd>1</dd>
-              </dl>
-            </details>
-          </article>
+          <a class="capa andamento" href="livros.html#grande-sertao-veredas">
+            <span class="ano">1956</span>
+            <h3>Grande Sertão: Veredas</h3>
+            <span class="autor">João Guimarães Rosa</span>
+          </a>
         </div>
       </div>
     </section>
-    <!-- ================= FIM DA SEÇÃO: SÉRIES ================== -->
 
-    <!-- ===================== SEÇÃO: FILMES ===================== -->
-
-    <!--
-      Seção criada depois das outras. Pra ela aparecer no menu, foi preciso
-      mexer em DOIS lugares: o <li><a href="#filmes"> lá no <nav> e o id="filmes" aqui.
-      A ordem dos links no menu acompanha a ordem das seções na página.
-    -->
-    <section id="filmes">
-      <h2>Filmes</h2>
+    <section>
+      <h2>Assistindo</h2>
 
       <div class="conteudo">
-        <!-- Para o primeiro item, copie o molde de Livros e troque os campos: Direção, Duração, Gênero, Status. Depois apague esta frase. -->
-        <p class="vazio">Nenhum filme no catálogo ainda.</p>
+        <div class="prateleira">
+          <a class="capa andamento" href="series.html#harry-potter">
+            <span class="ano">2026</span>
+            <h3>Harry Potter</h3>
+            <span class="canal">HBO Max</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg" alt="" loading="lazy">
+          </a>
+
+          <a class="capa andamento" href="series.html#o-senhor-dos-aneis-os-aneis-de-poder">
+            <span class="ano">2022</span>
+            <h3>O Senhor dos Anéis: Os Anéis de Poder</h3>
+            <span class="canal">Prime Video</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/650/1627263.jpg" alt="" loading="lazy">
+          </a>
+        </div>
       </div>
     </section>
-    <!-- ================= FIM DA SEÇÃO: FILMES ================== -->
 
-    <!-- ===================== SEÇÃO: JOGOS ===================== -->
+    <!-- Quando começar um jogo, a divisória Jogando entra aqui. -->
 
-    <!--
-      Quarta seção, mesmo molde das anteriores.
-      id="jogos" é o destino do link <a href="#jogos"> do menu.
-    -->
-    <section id="jogos">
-      <h2>Jogos</h2>
+    <section>
+      <h2>Favoritos</h2>
 
       <div class="conteudo">
-        <!-- Para o primeiro item, copie o molde de Livros e troque os campos: Plataforma, Gênero, Status. Depois apague esta frase. -->
-        <p class="vazio">Nenhum jogo no catálogo ainda.</p>
+        <div class="prateleira">
+          <a class="capa" href="series.html#game-of-thrones">
+            <span class="ano">2011</span>
+            <h3>Game of Thrones</h3>
+            <span class="canal">HBO</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1245274.jpg" alt="" loading="lazy">
+          </a>
+
+          <a class="capa" href="series.html#the-last-of-us">
+            <span class="ano">2023</span>
+            <h3>The Last of Us</h3>
+            <span class="canal">HBO</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/563/1409008.jpg" alt="" loading="lazy">
+          </a>
+
+          <a class="capa" href="series.html#the-good-place">
+            <span class="ano">2016</span>
+            <h3>The Good Place</h3>
+            <span class="canal">NBC</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/395/989291.jpg" alt="" loading="lazy">
+          </a>
+
+          <a class="capa" href="series.html#a-maldicao-da-residencia-hill">
+            <span class="ano">2018</span>
+            <h3>A Maldição da Residência Hill</h3>
+            <span class="canal">Netflix</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1246083.jpg" alt="" loading="lazy">
+          </a>
+
+          <a class="capa" href="series.html#a-casa-do-dragao">
+            <span class="ano">2022</span>
+            <h3>A Casa do Dragão</h3>
+            <span class="canal">HBO</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg" alt="" loading="lazy">
+          </a>
+
+          <a class="capa" href="series.html#o-cavaleiro-dos-sete-reinos">
+            <span class="ano">2026</span>
+            <h3>O Cavaleiro dos Sete Reinos</h3>
+            <span class="canal">HBO</span>
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/657/1644733.jpg" alt="" loading="lazy">
+          </a>
+        </div>
       </div>
     </section>
-    <!-- ================= FIM DA SEÇÃO: JOGOS ================== -->
 
-    <!-- ===================== SEÇÃO: MÚSICAS ===================== -->
-
-    <!--
-      Quinta seção, mesmo molde das anteriores.
-      Repare: id="musicas" SEM acento, igual fizemos em id="series".
-      Ela também ganhou o seu link lá no <nav>.
-    -->
-    <section id="musicas">
-      <h2>Músicas</h2>
+    <section>
+      <h2>Catálogo</h2>
 
       <div class="conteudo">
-        <h3>One Winter</h3>
-        <p>A fita que o Charlie grava para o Patrick, na ordem do livro.</p>
-
-        <!--
-          <ol> = lista ordenada (com números). Use quando a ORDEM importa, como numa fita.
-          A última faixa repete a primeira, igual no livro, por isso não tem ficha própria.
-        -->
-        <ol class="faixas">
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Asleep</h4>
-                  <span class="autor">The Smiths</span>
-                </summary>
-                <!--
-                  A capa do disco vem do Cover Art Archive. O código comprido no endereço
-                  é o identificador do álbum no MusicBrainz, o "ISBN" dos discos.
-                -->
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/02bda10d-10cc-3825-a896-05a527b5cd0b/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock alternativo</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Lado B do single The Boy with the Thorn in His Side</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1985</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter" (abre e fecha a fita)</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Vapour Trail</h4>
-                  <span class="autor">Ride</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/4ff18a50-33fa-37aa-a355-ea2a70e35ae3/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Shoegaze</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Nowhere</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1990</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Scarborough Fair</h4>
-                  <span class="autor">Simon &amp; Garfunkel</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/1e9428ef-9c74-3bb8-8b14-e53defab3b48/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Folk</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Parsley, Sage, Rosemary and Thyme</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1966</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>A Whiter Shade of Pale</h4>
-                  <span class="autor">Procol Harum</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/fdef4841-232b-3020-8f0d-1fb32009da64/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Single</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1967</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Time of No Reply</h4>
-                  <span class="autor">Nick Drake</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/30c88383-e98d-3b8d-a804-89b9675683f3/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Folk</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Time of No Reply (coletânea póstuma)</dd>
-
-                    <dt>Ano</dt>
-                    <dd>Gravada em 1968</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Dear Prudence</h4>
-                  <span class="autor">The Beatles</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/055be730-dcad-31bf-b550-45ba9c202aa3/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>The Beatles (Álbum Branco)</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1968</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Gypsy</h4>
-                  <span class="autor">Suzanne Vega</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/b53a036b-06c6-3d94-82a3-092598b44675/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Folk</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Solitude Standing</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1987</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Nights in White Satin</h4>
-                  <span class="autor">The Moody Blues</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/d3e4cc8c-fbfe-37fa-8be6-fd538ac31520/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Days of Future Passed</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1967</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Daydream</h4>
-                  <span class="autor">The Smashing Pumpkins</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/4ac82f0b-1532-3734-80d7-5c02265197aa/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock alternativo</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Gish</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1991</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Dusk</h4>
-                  <span class="autor">Genesis</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/aa86c6bb-d1c7-3a03-bcb4-3c6f0a469328/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock progressivo</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Trespass</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1970</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>MLK</h4>
-                  <span class="autor">U2</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/c84d00f4-afd3-3184-be62-6ae5f135aa38/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>The Unforgettable Fire</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1984</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Blackbird</h4>
-                  <span class="autor">The Beatles</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/055be730-dcad-31bf-b550-45ba9c202aa3/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Folk</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>The Beatles (Álbum Branco)</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1968</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Landslide</h4>
-                  <span class="autor">Fleetwood Mac</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/6b5d9bf1-f496-34b5-9488-7df2533d6208/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Fleetwood Mac</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1975</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Fita "One Winter"</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li class="repetida">Asleep, de novo</li>
-        </ol>
-
-        <h3>Soltas nas cartas</h3>
-        <p>Outras que aparecem no livro.</p>
-
-        <!-- Aqui a ordem não importa, então é <ul>, a lista sem números. -->
-        <ul class="faixas">
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Something</h4>
-                  <span class="autor">The Beatles</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/9162580e-5df4-32de-80cc-f45a8d8a9b1d/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Abbey Road</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1969</dd>
-
-                    <dt>No livro</dt>
-                    <dd>O compacto que Charlie dá para Sam</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Smells Like Teen Spirit</h4>
-                  <span class="autor">Nirvana</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Grunge</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Nevermind</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1991</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Citada nas cartas</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Another Brick in the Wall, Part 2</h4>
-                  <span class="autor">Pink Floyd</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/f2026101-945b-3d05-9ef4-aa718fc3feef/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Rock progressivo</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>The Wall</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1979</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Citada nas cartas</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
-          <li>
-            <article>
-              <details name="musicas">
-                <summary>
-                  <h4>Broken Wings</h4>
-                  <span class="autor">Mr. Mister</span>
-                </summary>
-                <div class="disco">
-                  <img src="https://coverartarchive.org/release-group/fbc189f0-ad48-31af-88f5-a711eee6e40a/front-500" alt="" loading="lazy">
-                  <dl class="dados">
-                    <dt>Status</dt>
-                    <dd>Quero ouvir</dd>
-
-                    <dt>Gênero</dt>
-                    <dd>Pop rock</dd>
-
-                    <dt>Álbum</dt>
-                    <dd>Welcome to the Real World</dd>
-
-                    <dt>Ano</dt>
-                    <dd>1985</dd>
-
-                    <dt>No livro</dt>
-                    <dd>Citada nas cartas</dd>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          </li>
+        <!-- As contagens são escritas à mão. Mudou uma lista, mude o número aqui. -->
+        <ul class="indice">
+          <li><a href="livros.html">Livros</a> <span>3 lendo, 12 quero ler</span></li>
+          <li><a href="series.html">Séries</a> <span>2 assistindo, 6 favoritos</span></li>
+          <li><a href="filmes.html">Filmes</a> <span>nenhum ainda</span></li>
+          <li><a href="jogos.html">Jogos</a> <span>nenhum ainda</span></li>
+          <li><a href="musicas.html">Músicas</a> <span>17 quero ouvir</span></li>
         </ul>
       </div>
     </section>
-    <!-- ================= FIM DA SEÇÃO: MÚSICAS ================== -->
 
   </main>
 
@@ -1410,7 +249,7 @@
     <p><small>&copy; 2026, Fabio Gomes da Silva. Todos os direitos reservados.</small></p>
     <!--
       Link interno, igual aos do menu: o #topo aponta pro elemento com id="topo",
-      que é o <h1> lá do <header>. Clicou, a página sobe até o início.
+      que é o <body>. Clicou, a página sobe até o começo.
     -->
     <p><a href="#topo">Voltar ao topo</a></p>
 
@@ -1419,7 +258,7 @@
       target="_blank" = abre numa aba nova, então quem visita não sai do seu site.
     -->
     <!-- Crédito de quem fornece as capas. -->
-    <p>Capas: <a href="https://openlibrary.org" target="_blank">Open Library</a> (livros), <a href="https://www.tvmaze.com" target="_blank">TVmaze</a> (séries) e <a href="https://coverartarchive.org" target="_blank">Cover Art Archive</a> (discos)</p>
+    <p>Capas: <a href="https://openlibrary.org" target="_blank">Open Library</a> e <a href="https://www.tvmaze.com" target="_blank">TVmaze</a></p>
     <p><a href="https://github.com/fabiogomes95/trapiche" target="_blank">Código-fonte no GitHub</a></p>
   </footer>
 

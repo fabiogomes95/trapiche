@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<!-- As tags do <head>, do menu e do rodapé estão explicadas no index.html. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="As músicas que quero ouvir, já ouvi e as favoritas.">
+  <title>Músicas | Trapiche</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#E6E9E5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E2321" media="(prefers-color-scheme: dark)">
+</head>
+<body id="topo">
+
+  <nav>
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="livros.html">Livros</a></li>
+      <li><a href="series.html">Séries</a></li>
+      <li><a href="filmes.html">Filmes</a></li>
+      <li><a href="jogos.html">Jogos</a></li>
+      <li><a href="musicas.html" aria-current="page">Músicas</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Músicas</h1>
+  </header>
+
+  <main>
+
+    <!--
+      Cada divisória é uma <section> com o seu <h2>. A ordem é sempre a mesma:
+      Ouvindo, Quero ouvir, Ouvidos, Favoritos.
+      Divisória sem nada dentro não aparece: crie quando tiver o primeiro item.
+    -->
+    <section>
+      <h2>Quero ouvir</h2>
+
+      <div class="conteudo">
+        <p>A fita One Winter, que o Charlie grava para o Patrick em <cite>As Vantagens de Ser Invisível</cite>.</p>
+
+        <!--
+          <ol> = lista ordenada (com números). Use quando a ORDEM importa, como numa fita.
+          A última faixa repete a primeira, igual no livro, por isso não tem ficha própria.
+        -->
+        <ol class="faixas">
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Asleep</h3>
+                  <span class="autor">The Smiths</span>
+                </summary>
+                <!--
+                  A capa do disco vem do Cover Art Archive. O código comprido no endereço
+                  é o identificador do álbum no MusicBrainz, o "ISBN" dos discos.
+                -->
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/02bda10d-10cc-3825-a896-05a527b5cd0b/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock alternativo</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Lado B do single The Boy with the Thorn in His Side</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1985</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter" (abre e fecha a fita)</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Vapour Trail</h3>
+                  <span class="autor">Ride</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/4ff18a50-33fa-37aa-a355-ea2a70e35ae3/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Shoegaze</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Nowhere</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1990</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Scarborough Fair</h3>
+                  <span class="autor">Simon &amp; Garfunkel</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/1e9428ef-9c74-3bb8-8b14-e53defab3b48/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Folk</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Parsley, Sage, Rosemary and Thyme</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1966</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>A Whiter Shade of Pale</h3>
+                  <span class="autor">Procol Harum</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/fdef4841-232b-3020-8f0d-1fb32009da64/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Single</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1967</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Time of No Reply</h3>
+                  <span class="autor">Nick Drake</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/30c88383-e98d-3b8d-a804-89b9675683f3/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Folk</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Time of No Reply (coletânea póstuma)</dd>
+
+                    <dt>Ano</dt>
+                    <dd>Gravada em 1968</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Dear Prudence</h3>
+                  <span class="autor">The Beatles</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/055be730-dcad-31bf-b550-45ba9c202aa3/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>The Beatles (Álbum Branco)</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1968</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Gypsy</h3>
+                  <span class="autor">Suzanne Vega</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/b53a036b-06c6-3d94-82a3-092598b44675/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Folk</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Solitude Standing</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1987</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Nights in White Satin</h3>
+                  <span class="autor">The Moody Blues</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/d3e4cc8c-fbfe-37fa-8be6-fd538ac31520/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Days of Future Passed</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1967</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Daydream</h3>
+                  <span class="autor">The Smashing Pumpkins</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/4ac82f0b-1532-3734-80d7-5c02265197aa/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock alternativo</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Gish</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1991</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Dusk</h3>
+                  <span class="autor">Genesis</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/aa86c6bb-d1c7-3a03-bcb4-3c6f0a469328/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock progressivo</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Trespass</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1970</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>MLK</h3>
+                  <span class="autor">U2</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/c84d00f4-afd3-3184-be62-6ae5f135aa38/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>The Unforgettable Fire</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1984</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Blackbird</h3>
+                  <span class="autor">The Beatles</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/055be730-dcad-31bf-b550-45ba9c202aa3/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Folk</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>The Beatles (Álbum Branco)</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1968</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Landslide</h3>
+                  <span class="autor">Fleetwood Mac</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/6b5d9bf1-f496-34b5-9488-7df2533d6208/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Fleetwood Mac</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1975</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Fita "One Winter"</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li class="repetida">Asleep, de novo</li>
+        </ol>
+
+        <p>Outras que aparecem no mesmo livro.</p>
+
+        <!-- Aqui a ordem não importa, então é <ul>, a lista sem números. -->
+        <ul class="faixas">
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Something</h3>
+                  <span class="autor">The Beatles</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/9162580e-5df4-32de-80cc-f45a8d8a9b1d/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Abbey Road</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1969</dd>
+
+                    <dt>No livro</dt>
+                    <dd>O compacto que Charlie dá para Sam</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Smells Like Teen Spirit</h3>
+                  <span class="autor">Nirvana</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Grunge</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Nevermind</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1991</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Citada nas cartas</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Another Brick in the Wall, Part 2</h3>
+                  <span class="autor">Pink Floyd</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/f2026101-945b-3d05-9ef4-aa718fc3feef/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Rock progressivo</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>The Wall</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1979</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Citada nas cartas</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h3>Broken Wings</h3>
+                  <span class="autor">Mr. Mister</span>
+                </summary>
+                <div class="disco">
+                  <img src="https://coverartarchive.org/release-group/fbc189f0-ad48-31af-88f5-a711eee6e40a/front-500" alt="" loading="lazy">
+                  <dl class="dados">
+                    <dt>Status</dt>
+                    <dd>Quero ouvir</dd>
+
+                    <dt>Gênero</dt>
+                    <dd>Pop rock</dd>
+
+                    <dt>Álbum</dt>
+                    <dd>Welcome to the Real World</dd>
+
+                    <dt>Ano</dt>
+                    <dd>1985</dd>
+
+                    <dt>No livro</dt>
+                    <dd>Citada nas cartas</dd>
+                  </dl>
+                </div>
+              </details>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026, Fabio Gomes da Silva. Todos os direitos reservados.</small></p>
+    <p><a href="#topo">Voltar ao topo</a></p>
+    <!-- Crédito de quem fornece as capas. -->
+    <p>Capas: <a href="https://coverartarchive.org" target="_blank">Cover Art Archive</a></p>
+    <p><a href="https://github.com/fabiogomes95/trapiche" target="_blank">Código-fonte no GitHub</a></p>
+  </footer>
+
+</body>
+</html>

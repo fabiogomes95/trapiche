@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- As tags do <head>, do menu e do rodapé estão explicadas no index.html. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="As séries que estou assistindo, quero ver e já vi.">
+  <title>Séries | Trapiche</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#E6E9E5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E2321" media="(prefers-color-scheme: dark)">
+</head>
+<body id="topo">
+
+  <nav>
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="livros.html">Livros</a></li>
+      <li><a href="series.html" aria-current="page">Séries</a></li>
+      <li><a href="filmes.html">Filmes</a></li>
+      <li><a href="jogos.html">Jogos</a></li>
+      <li><a href="musicas.html">Músicas</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Séries</h1>
+  </header>
+
+  <main>
+
+    <!--
+      Cada divisória é uma <section> com o seu <h2>. A ordem é sempre a mesma:
+      Assistindo, Quero ver, Vistos, Favoritos.
+      Divisória sem nada dentro não aparece: crie quando tiver o primeiro item.
+    -->
+    <section>
+      <h2>Assistindo</h2>
+
+      <div class="conteudo">
+        <!-- No lugar do autor, o canal onde a série estreou. "Temporadas" conta só as que já foram ao ar. -->
+        <div class="prateleira">
+          <article class="obra andamento">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2026</span>
+                <h3>Harry Potter</h3>
+                <span class="canal">HBO Max</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="harry-potter">
+                <dt>Status</dt>
+                <dd>Assistindo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Aos 11 anos, Harry descobre que é bruxo e vai estudar em Hogwarts. A primeira temporada adapta A Pedra Filosofal.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>1</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra andamento">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2022</span>
+                <h3>O Senhor dos Anéis: Os Anéis de Poder</h3>
+                <span class="canal">Prime Video</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/650/1627263.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="o-senhor-dos-aneis-os-aneis-de-poder">
+                <dt>Status</dt>
+                <dd>Assistindo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Milhares de anos antes de Frodo, elfos, anões e humanos veem o mal voltar à Terra-média.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>3</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Favoritos</h2>
+
+      <div class="conteudo">
+        <!-- Sem Status: falta eu dizer quais já terminei. -->
+        <div class="prateleira">
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2011</span>
+                <h3>Game of Thrones</h3>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1245274.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="game-of-thrones">
+                <dt>Gênero</dt>
+                <dd>Fantasia, Drama</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Famílias nobres disputam o Trono de Ferro enquanto uma ameaça antiga desperta além da Muralha.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>8</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2023</span>
+                <h3>The Last of Us</h3>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/563/1409008.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="the-last-of-us">
+                <dt>Gênero</dt>
+                <dd>Drama, Terror</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Num mundo destruído por um fungo, Joel precisa atravessar o país com Ellie, uma garota que pode ser a cura.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>2</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2016</span>
+                <h3>The Good Place</h3>
+                <span class="canal">NBC</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/395/989291.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="the-good-place">
+                <dt>Gênero</dt>
+                <dd>Comédia, Fantasia</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Eleanor morre e vai parar no lugar bom por engano. Para ficar, tenta aprender a ser uma pessoa melhor.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>4</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2018</span>
+                <h3>A Maldição da Residência Hill</h3>
+                <span class="canal">Netflix</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/498/1246083.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="a-maldicao-da-residencia-hill">
+                <dt>Gênero</dt>
+                <dd>Terror, Drama</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Irmãos adultos ainda carregam o que viveram na infância, numa casa mal-assombrada.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>1</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2022</span>
+                <h3>A Casa do Dragão</h3>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="a-casa-do-dragao">
+                <dt>Gênero</dt>
+                <dd>Fantasia, Drama</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Quase dois séculos antes de Game of Thrones, a família Targaryen se divide numa guerra pelo trono.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>3</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra">
+            <details name="series">
+              <summary class="capa">
+                <span class="ano">2026</span>
+                <h3>O Cavaleiro dos Sete Reinos</h3>
+                <span class="canal">HBO</span>
+                <img src="https://static.tvmaze.com/uploads/images/original_untouched/657/1644733.jpg" alt="" loading="lazy">
+              </summary>
+              <dl class="dados" id="o-cavaleiro-dos-sete-reinos">
+                <dt>Gênero</dt>
+                <dd>Fantasia, Aventura</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Dunk, um cavaleiro andante sem fama, percorre Westeros com o pequeno escudeiro Egg.</dd>
+
+                <dt>Temporadas</dt>
+                <dd>1</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026, Fabio Gomes da Silva. Todos os direitos reservados.</small></p>
+    <p><a href="#topo">Voltar ao topo</a></p>
+    <!-- Crédito de quem fornece as capas. -->
+    <p>Capas: <a href="https://www.tvmaze.com" target="_blank">TVmaze</a></p>
+    <p><a href="https://github.com/fabiogomes95/trapiche" target="_blank">Código-fonte no GitHub</a></p>
+  </footer>
+
+</body>
+</html>

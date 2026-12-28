@@ -13,7 +13,7 @@ Tema: meus livros, séries, filmes, jogos e músicas.
 ### Exercícios de CSS
 1. Troque o valor de `--acento` e veja tudo que muda de uma vez.
 2. Mude `minmax(144px, 1fr)` na `.prateleira` para `200px` e veja o número de colunas.
-3. Cadastre o primeiro filme copiando o molde de um livro e atualize a contagem no menu.
+3. Cadastre o primeiro filme em `filmes.html`, copiando uma divisória de `livros.html`, e atualize a contagem no início.
 
 A direção visual está decidida no [DESIGN.md](DESIGN.md): ficha catalográfica.
 
@@ -65,6 +65,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] Capas dos discos nas 17 músicas, pelo Cover Art Archive
 - [x] Ícone próprio e `manifest.webmanifest`, para instalar o site como app no celular
 - [x] 8 séries com pôster, pelo TVmaze
+- [x] **Site dividido em seis páginas:** início e uma para cada mídia, com divisórias padrão (Lendo, Quero ler, Lidos, Favoritos...)
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
@@ -75,6 +76,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 ### Lições que aprendi
 - **Toda tag que abre, fecha** (exceções: `<meta>`, `<img>`, `<br>`...). O navegador "conserta" sozinho, mas isso vira bug no CSS.
 - **O que é da seção fica no `<section>`; o que é do item fica no `<article>`.** Pergunta-chave: "isso fala deste jogo ou da seção inteira?"
+- **Link entre páginas:** `livros.html` abre outra página, `#topo` vai para um id da mesma página e `livros.html#walden` faz os dois.
 - **Bloco × em linha:** `<p>`, `<h1>`, `<section>` ocupam a linha inteira. `<a>`, `<small>`, `<strong>`, `<em>` ficam lado a lado.
 - **`<dl>`: uma informação = um par `<dt>` + `<dd>`.** O `<dt>` é o NOME do campo (Autor, Ano), nunca o conteúdo. O título do item fica no `<h4>`, fora da `<dl>` e dentro do `<article>`.
 - **Indentação:** cada nível "dentro" ganha 2 espaços. Não muda nada no navegador, mas mostra quem está dentro de quem.
@@ -102,6 +104,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 | `<div>` / `<span>` | Caixas sem significado, só para o CSS (bloco / em linha) |
 | `<img>` | Imagem: `src` é o endereço, `alt` é a descrição |
 | `<cite>` | Título de uma obra citada |
+| `aria-current="page"` | Marca, no menu, a página em que a pessoa está |
 | `<link rel="stylesheet">` | Liga o arquivo CSS à página |
 | `<meta name="description">` | Resumo do site pro Google e pra prévias de link (não aparece na página) |
 
