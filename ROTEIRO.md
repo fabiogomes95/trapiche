@@ -7,8 +7,8 @@ Tema: meus livros, séries, filmes, jogos e músicas.
 
 ## 📍 ONDE PARAMOS (leia isto primeiro)
 
-**Última sessão:** 26/11/2026. **A fase HTML base está concluída.**
-**Próximo passo:** começar o **CSS**.
+**Última sessão:** 28/12/2026. **A fase HTML base está concluída.**
+**Próximo passo:** preencher a seção 1 do `DESIGN.md` e começar o **CSS**.
 
 ### Como começar o CSS
 1. Criar o arquivo `style.css` na mesma pasta do `index.html`.
@@ -17,6 +17,8 @@ Tema: meus livros, séries, filmes, jogos e músicas.
 4. Só depois disso começar a personalização de verdade.
 
 ### Antes de estilizar, decidir a cara do site (é DO MEU JEITO)
+As respostas vão para a seção 1 do [DESIGN.md](DESIGN.md), que tem todas as regras do visual.
+
 - [ ] **Clima:** que sensação o site passa? (estante de livros aconchegante, retrô de videogame, cinema escuro, caderno minimalista...)
 - [ ] **Referências:** sites, apps, capas de disco ou jogos cujo visual eu curto
 - [ ] **Cores:** uma cor que eu amo, uma que não quero de jeito nenhum, fundo claro ou escuro
@@ -28,8 +30,10 @@ Tema: meus livros, séries, filmes, jogos e músicas.
 
 ## Regras do projeto
 
+As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DESIGN.md](DESIGN.md).
+
 1. **Um pedaço por vez.** Cada passo adiciona UMA coisa nova (uma seção, uma tag nova). Nada de fazer tudo de uma vez.
-2. **Só HTML por enquanto.** CSS e JavaScript só entram quando eu decidir passar pra próxima fase.
+2. **Uma fase por vez.** Agora é a do CSS. JavaScript só entra quando eu decidir passar pra próxima fase.
 3. **Código todo comentado, didático, em português.** Cada tag nova vem com um comentário explicando o que é, pra que serve e quando usar.
 4. **Sem cara de IA.** Nada de layout genérico, gradiente roxo, emoji por todo lado e textos de marketing. A personalização visual é **do meu jeito**: eu decido cores, fontes e estilo na fase do CSS.
 5. **Conteúdo de exemplo é provisório.** Onde tiver `TROQUE`, eu coloco meu conteúdo de verdade.
