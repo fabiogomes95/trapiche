@@ -3,7 +3,8 @@
 Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também é um projeto de estudo: HTML, CSS e, mais tarde, JavaScript puro. Sem framework, sem build e sem dependência.
 
 - `ROTEIRO.md`: onde paramos, o que já foi feito e as lições. Leia antes de começar.
-- `DESIGN.md`: fonte de verdade do visual. Leia antes de mexer em qualquer CSS.
+- `DESIGN.md`: valores do visual (cores, fontes, medidas, peças).
+- `.claude/skills/media-catalog-design/SKILL.md`: método e proibições do visual. **Use a skill antes de mexer em HTML, CSS ou texto da interface.**
 
 ## Quem faz o quê
 - **HTML e JavaScript: o Fabio escreve.** O Claude revisa e dá dicas, sem entregar a resposta pronta.
@@ -14,7 +15,8 @@ Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também �
 
 ## Código
 - Recuo de 2 espaços. Comentários em português, explicando o que é, para que serve e quando usar.
-- Cada item é um `<article>` com `<h3>` e `<dl>`: uma informação, um par `<dt>` + `<dd>`.
+- Seção `<h2>`, grupo `<h3>`, obra `<h4>`. Cada obra é um `<article>` com `<details>`: ano, título e autor no `<summary>`, o resto numa `<dl>`.
+- Item novo ou removido: atualizar a contagem no `<nav>`.
 - `id` sem acento e sem espaço. Seção nova ganha link no `<nav>`.
 - CSS só no `style.css`. Nada de `style=""` no HTML, `!important` ou cor fora dos tokens.
 - Classe com nome do que a coisa é (`ficha`, `menu`), não de como parece (`caixa-azul`).

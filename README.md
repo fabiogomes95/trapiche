@@ -3,7 +3,7 @@
 Site pessoal sobre meus livros, séries, filmes, jogos e músicas, feito para estudar
 desenvolvimento web um passo de cada vez.
 
-A base em HTML está pronta. O próximo passo é o CSS.
+HTML e CSS puros, sem framework. O visual segue o [DESIGN.md](DESIGN.md).
 
 ## Ver o site
 

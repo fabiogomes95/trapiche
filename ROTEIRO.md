@@ -7,22 +7,15 @@ Tema: meus livros, séries, filmes, jogos e músicas.
 
 ## 📍 ONDE PARAMOS (leia isto primeiro)
 
-**Última sessão:** 28/12/2026. **A fase HTML base está concluída.**
-**Próximo passo:** preencher a seção 1 do `DESIGN.md` e começar o **CSS**.
+**Última sessão:** 28/12/2026. **O primeiro CSS está pronto**, com tema claro e escuro.
+**Próximo passo:** ler o `style.css` de cima para baixo e fazer os exercícios abaixo.
 
-### Como começar o CSS
-1. Criar o arquivo `style.css` na mesma pasta do `index.html`.
-2. Ligar o CSS ao HTML com uma tag `<link>` dentro do `<head>`. Ela é a tag nova do primeiro passo; pesquise o formato dela ou peça a dica pro Claude.
-3. Testar se a ligação funcionou com uma regra bem simples (ex: mudar a cor do fundo) e abrir o `index.html` no navegador.
-4. Só depois disso começar a personalização de verdade.
+### Exercícios de CSS
+1. Troque o valor de `--acento` e veja tudo que muda de uma vez.
+2. Mude `minmax(144px, 1fr)` na `.prateleira` para `200px` e veja o número de colunas.
+3. Cadastre o primeiro filme copiando o molde de um livro e atualize a contagem no menu.
 
-### Antes de estilizar, decidir a cara do site (é DO MEU JEITO)
-As respostas vão para a seção 1 do [DESIGN.md](DESIGN.md), que tem todas as regras do visual.
-
-- [ ] **Clima:** que sensação o site passa? (estante de livros aconchegante, retrô de videogame, cinema escuro, caderno minimalista...)
-- [ ] **Referências:** sites, apps, capas de disco ou jogos cujo visual eu curto
-- [ ] **Cores:** uma cor que eu amo, uma que não quero de jeito nenhum, fundo claro ou escuro
-- [ ] **Letra:** com serifa (mais "livro") ou sem serifa (mais "moderna")
+A direção visual está decidida no [DESIGN.md](DESIGN.md): ficha catalográfica.
 
 > Evitar a "cara de IA": nada de gradiente roxo/azul genérico, cards todos iguais com sombra suave, emojis decorando tudo. Toda escolha visual tem que ter um motivo meu.
 
@@ -63,6 +56,10 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] **Livros:** os 12 da lista do Charlie (*As Vantagens de Ser Invisível*) como "Quero ler", com Tradução, Editora e ISBN (preenchidos pelo Claude)
 - [x] **Seção Músicas** nova, com link no menu e as 17 músicas do livro como "Quero ouvir" (feita pelo Claude no molde das outras)
 
+- [x] **CLAUDE.md, DESIGN.md e skill `media-catalog-design`:** regras do projeto e do visual
+- [x] **Primeiro CSS** (feito pelo Claude, comentado): tokens, tema escuro, prateleira 2:3, lista de faixas e ficha que abre
+- [x] HTML reorganizado: `<details>`, grupos com `<h3>` e obras com `<h4>`. As fichas falsas saíram
+
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
 - **No CSS, o Claude escreve e me explica**, um passo por vez (decidido em 28/12/2026).
@@ -73,7 +70,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - **Toda tag que abre, fecha** (exceções: `<meta>`, `<img>`, `<br>`...). O navegador "conserta" sozinho, mas isso vira bug no CSS.
 - **O que é da seção fica no `<section>`; o que é do item fica no `<article>`.** Pergunta-chave: "isso fala deste jogo ou da seção inteira?"
 - **Bloco × em linha:** `<p>`, `<h1>`, `<section>` ocupam a linha inteira. `<a>`, `<small>`, `<strong>`, `<em>` ficam lado a lado.
-- **`<dl>`: uma informação = um par `<dt>` + `<dd>`.** O `<dt>` é o NOME do campo (Autor, Ano), nunca o conteúdo. O título do item fica no `<h3>`, fora da `<dl>` e dentro do `<article>`.
+- **`<dl>`: uma informação = um par `<dt>` + `<dd>`.** O `<dt>` é o NOME do campo (Autor, Ano), nunca o conteúdo. O título do item fica no `<h4>`, fora da `<dl>` e dentro do `<article>`.
 - **Indentação:** cada nível "dentro" ganha 2 espaços. Não muda nada no navegador, mas mostra quem está dentro de quem.
 
 ### Tags que já aprendi
@@ -94,14 +91,19 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 | `<small>` | "Letras miúdas": créditos, direitos autorais |
 | `&copy;` | Entidade HTML que vira © (também `&amp;`, `&lt;`, `&gt;`) |
 | `<a href="https://..." target="_blank">` | Link externo que abre em aba nova |
+| `<details>` / `<summary>` | Bloco que abre e fecha sem JavaScript / a parte sempre visível |
+| `<ol>` | Lista numerada: use quando a ordem importa |
+| `<div>` / `<span>` | Caixas sem significado, só para o CSS (bloco / em linha) |
+| `<cite>` | Título de uma obra citada |
+| `<link rel="stylesheet">` | Liga o arquivo CSS à página |
 | `<meta name="description">` | Resumo do site pro Google e pra prévias de link (não aparece na página) |
 
 ---
 
 ## Pendências de HTML (dá pra fazer a qualquer momento)
 
-- [ ] **Jogos:** adicionar um 2º jogo, e talvez um "top 3" com `<ol>` (lista numerada)
-- [ ] Trocar todo conteúdo `TROQUE` pelo meu conteúdo real
+- [ ] **Jogos:** adicionar o primeiro, e talvez um "top 3" com `<ol>` (lista numerada)
+- [ ] Cadastrar minhas séries e meus filmes
 - [ ] (Opcional) Uma seção "Sobre mim"
 - [ ] Formulário de "Adicionar" (`<form>`, `<input>`, `<button>`): fazer junto com a fase do JavaScript
 - [ ] Hábito: validar o HTML em validator.w3.org antes de cada fase nova

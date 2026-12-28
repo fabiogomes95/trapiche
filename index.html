@@ -33,11 +33,17 @@
     mostra embaixo do título nos resultados de busca, e que aparece quando alguém
     compartilha o link (WhatsApp, Discord...). Ideal: uma frase de até ~150 caracteres.
   -->
-  <meta name="description" content="hub com meus livros, séries, filmes, jogos e músicas.">
+  <meta name="description" content="Catálogo do Fabio: livros, séries, filmes, jogos e músicas.">
 
   <!-- <title> = o texto que aparece na ABA do navegador (não na página) -->
   <!-- TROQUE "Hobby Hub" pelo nome que você escolher pro site -->
   <title>Hobby Hub</title>
+
+  <!--
+    <link rel="stylesheet"> = liga o CSS à página. O href é o caminho do arquivo.
+    É ele que tira o site da "cara de documento".
+  -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <!--
@@ -57,7 +63,7 @@
     <h1 id="topo">Hobby Hub</h1>
 
     <!-- <p> = parágrafo simples, aqui usado como subtítulo/descrição curta -->
-    <p>Meu cantinho pessoal de livros, séries, filmes, jogos e músicas</p>
+    <p>Catálogo do Fabio: livros, séries, filmes, jogos e músicas.</p>
   </header>
 
   <!--
@@ -69,13 +75,15 @@
       <ul> = lista não ordenada (sem números).
       É o padrão pra menus de navegação: cada link vira um <li>.
     -->
-    <ul>
+    <!-- class = apelido que o CSS usa para achar o elemento. Pode repetir na página; o id, não. -->
+    <!-- <span> com a contagem: escrita à mão por enquanto. Mudou a lista, mude o número. -->
+    <ul class="menu">
       <!-- <li> = item de lista. <a href="#id"> = link que pula pra uma seção da própria página -->
-      <li><a href="#livros">Livros</a></li>
+      <li><a href="#livros">Livros</a> <span>12</span></li>
       <li><a href="#series">Séries</a></li>
       <li><a href="#filmes">Filmes</a></li>
       <li><a href="#jogos">Jogos</a></li>
-      <li><a href="#musicas">Músicas</a></li>
+      <li><a href="#musicas">Músicas</a> <span>17</span></li>
     </ul>
   </nav>
 
@@ -99,484 +107,419 @@
       <!--
         <h2> = subtítulo, um nível abaixo do <h1>.
         Pensa num livro: h1 = título do livro, h2 = capítulos, h3 = subcapítulos.
-        Não pule níveis (ex: ir do h1 direto pro h3), só por causa do tamanho da letra.
-        O tamanho a gente muda depois, com CSS.
+        Não pule níveis só por causa do tamanho da letra: o tamanho é com o CSS.
       -->
       <h2>Livros</h2>
 
-      <p>O que estou lendo, o que já li e o que quero ler.</p>
-
       <!--
-        <article> = um conteúdo que faz sentido SOZINHO, mesmo fora da página.
-        Cada livro é independente dos outros, então cada um vira um <article>.
-        Dica: se desse pra "recortar" o bloco e colar em outro site sem perder o sentido,
-        provavelmente é um <article>.
+        <div> = caixa sem significado. Só serve para agrupar coisas para o CSS.
+        Aqui ela separa o conteúdo do título: em tela larga, o título fica na
+        coluna da esquerda e esta caixa, na da direita.
       -->
-      <article>
-        <!--
-          <h3> = título do livro. É a PRIMEIRA coisa dentro do <article>:
-          se você "recortar" a caixa do livro, o título tem que vir junto.
-          TROQUE pelos seus livros de verdade.
-        -->
-        <h3>Nome do Livro 1</h3>
+      <div class="conteudo">
+        <!-- <h3> = um grupo dentro da seção. Quando você terminar um livro, crie o grupo "Lidos". -->
+        <h3>Quero ler</h3>
+        <p>Os livros que o Charlie lê em <cite>As Vantagens de Ser Invisível</cite>.</p>
+        <!-- <cite> = título de uma obra citada (livro, filme, disco). -->
 
         <!--
-          <dl> = "description list" (lista de descrição).
-          Serve pra pares de "rótulo → valor", tipo uma ficha técnica.
-            <dt> = o rótulo, o NOME do campo   (description term)
-            <dd> = o valor daquele campo       (description details)
+          Cada livro é um <article>: um conteúdo que faz sentido SOZINHO, mesmo
+          recortado e colado em outro site.
+          <details> = bloco que abre e fecha sem JavaScript. Como todos têm o mesmo
+          name="livros", o navegador deixa só um aberto por vez.
 
-          REGRA: cada informação diferente ganha o SEU PRÓPRIO <dt>.
-          Autor, Gênero e Ano são 3 informações, então são 3 pares <dt> + <dd>.
-          (Um <dt> com vários <dd> só serve quando os valores são do MESMO campo,
-          ex: Gênero → Fantasia, Aventura.)
-
-          Antes usávamos <p><strong>Autor:</strong> Nome</p>. Funciona, mas o <dl> é
-          o jeito "semântico" (com significado): o navegador e o leitor de tela
-          ENTENDEM que o rótulo e o valor estão ligados. Repare que os dois pontos (:)
-          somem, porque a própria estrutura já diz quem é rótulo e quem é valor.
-
-          Pensando no futuro (API): Gênero, Autor, Ano, Resumo e Páginas a API
-          consegue trazer sozinha. Status e opinião são só seus.
+          O ISBN é o "CPF" do livro: cada edição tem o seu. Serve para comprar a
+          edição certa e, na fase da API, para buscar a capa.
+          O ano é o da obra original. As páginas são as da edição brasileira.
         -->
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Ficção Científica</dd>
-
-          <dt>Autor</dt>
-          <dd>Nome</dd>
-
-          <dt>Ano</dt>
-          <dd>2020</dd>
-
-          <dt>Resumo</dt>
-          <dd>Resumo do livro.</dd>
-
-          <dt>Páginas</dt>
-          <dd>300</dd>
-
-          <dt>Status</dt>
-          <dd>Lido</dd>
-        </dl>
-
-        <!--
-          <em> = ênfase (o navegador mostra em itálico).
-          Bom pra uma frase com tom pessoal, como sua opinião.
-        -->
-        <p><em>Minha opinião curta sobre o livro.</em></p>
-      </article>
-
-      <!-- Segundo livro: mesma estrutura do primeiro. Copiar e colar o bloco <article> é o jeito certo de repetir. -->
-      <article>
-        <h3>Nome do Livro 2</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Fantasia</dd>
-
-          <dt>Autor</dt>
-          <dd>Nome</dd>
-
-          <dt>Ano</dt>
-          <dd>2020</dd>
-
-          <dt>Resumo</dt>
-          <dd>Resumo do livro.</dd>
-
-          <dt>Páginas</dt>
-          <dd>300</dd>
-
-          <dt>Status</dt>
-          <dd>Lido</dd>
-        </dl>
-        <p><em>Minha opinião curta sobre o livro.</em></p>
-      </article>
-
-      <!--
-        LIVROS QUE QUERO LER: a lista do Charlie, de "As Vantagens de Ser Invisível".
-        Mesmo molde dos livros de cima, com três campos novos: Tradução, Editora e ISBN.
-        O ISBN é o "CPF" do livro: cada edição tem o seu. Serve pra comprar a edição
-        certa e, na fase da API, pra buscar capa e dados automaticamente.
-        "Ano" é o da obra original; "Páginas" é o da edição brasileira.
-        Ainda sem o <p><em> de opinião: ele entra quando eu terminar cada livro.
-      -->
-      <article>
-        <h3>O Sol é para Todos</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance</dd>
-
-          <dt>Autora</dt>
-          <dd>Harper Lee</dd>
-
-          <dt>Ano</dt>
-          <dd>1960</dd>
-
-          <dt>Resumo</dt>
-          <dd>No sul dos Estados Unidos dos anos 1930, a menina Scout vê o pai, advogado, defender um homem negro acusado injustamente.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Beatriz Horta</dd>
-
-          <dt>Editora</dt>
-          <dd>José Olympio</dd>
-
-          <dt>Páginas</dt>
-          <dd>350</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788503009492</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Este Lado do Paraíso</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance</dd>
-
-          <dt>Autor</dt>
-          <dd>F. Scott Fitzgerald</dd>
-
-          <dt>Ano</dt>
-          <dd>1920</dd>
-
-          <dt>Resumo</dt>
-          <dd>A juventude de Amory Blaine, entre a universidade, os amores e a desilusão de uma geração marcada pela guerra.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Brenno Silveira</dd>
-
-          <dt>Editora</dt>
-          <dd>BestBolso</dd>
-
-          <dt>Páginas</dt>
-          <dd>352</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788577993017</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>O Grande Gatsby</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance</dd>
-
-          <dt>Autor</dt>
-          <dd>F. Scott Fitzgerald</dd>
-
-          <dt>Ano</dt>
-          <dd>1925</dd>
-
-          <dt>Resumo</dt>
-          <dd>Nick Carraway conta a história do vizinho milionário e misterioso que dá festas enormes por causa de um amor antigo.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Vanessa Barbara</dd>
-
-          <dt>Editora</dt>
-          <dd>Penguin-Companhia</dd>
-
-          <dt>Páginas</dt>
-          <dd>256</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788563560292</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Peter Pan</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Fantasia</dd>
-
-          <dt>Autor</dt>
-          <dd>J. M. Barrie</dd>
-
-          <dt>Ano</dt>
-          <dd>1911</dd>
-
-          <dt>Resumo</dt>
-          <dd>Wendy e os irmãos voam para a Terra do Nunca com o menino que se recusa a crescer.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Julia Romeu</dd>
-
-          <dt>Editora</dt>
-          <dd>Clássicos Zahar</dd>
-
-          <dt>Páginas</dt>
-          <dd>224</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788537808900</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <!-- Falta a Tradução: não achei o nome do tradutor. Conferir na folha de rosto do exemplar. -->
-      <article>
-        <h3>Uma Ilha de Paz</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance de formação</dd>
-
-          <dt>Autor</dt>
-          <dd>John Knowles</dd>
-
-          <dt>Ano</dt>
-          <dd>1959</dd>
-
-          <dt>Resumo</dt>
-          <dd>Amizade e rivalidade entre dois alunos de um internato durante a Segunda Guerra Mundial.</dd>
-
-          <dt>Editora</dt>
-          <dd>Record (1979, só em sebo)</dd>
-
-          <dt>Páginas</dt>
-          <dd>160</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>O Apanhador no Campo de Centeio</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance de formação</dd>
-
-          <dt>Autor</dt>
-          <dd>J. D. Salinger</dd>
-
-          <dt>Ano</dt>
-          <dd>1951</dd>
-
-          <dt>Resumo</dt>
-          <dd>Expulso de mais uma escola, Holden Caulfield passa uns dias vagando sozinho por Nova York.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Caetano W. Galindo</dd>
-
-          <dt>Editora</dt>
-          <dd>Todavia</dd>
-
-          <dt>Páginas</dt>
-          <dd>256</dd>
-
-          <dt>ISBN</dt>
-          <dd>9786580309030</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>On the Road: Pé na Estrada</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance</dd>
-
-          <dt>Autor</dt>
-          <dd>Jack Kerouac</dd>
-
-          <dt>Ano</dt>
-          <dd>1957</dd>
-
-          <dt>Resumo</dt>
-          <dd>Sal Paradise e Dean Moriarty cruzam os Estados Unidos atrás de liberdade, jazz e aventura.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Eduardo Bueno</dd>
-
-          <dt>Editora</dt>
-          <dd>L&amp;PM</dd>
-
-          <dt>Páginas</dt>
-          <dd>384</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788525432322</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Almoço Nu</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance experimental</dd>
-
-          <dt>Autor</dt>
-          <dd>William S. Burroughs</dd>
-
-          <dt>Ano</dt>
-          <dd>1959</dd>
-
-          <dt>Resumo</dt>
-          <dd>Episódios soltos e alucinados na vida de William Lee, um viciado em fuga.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Daniel Pellizzari</dd>
-
-          <dt>Editora</dt>
-          <dd>Companhia das Letras</dd>
-
-          <dt>Páginas</dt>
-          <dd>368</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788535927078</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Walden</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Ensaio</dd>
-
-          <dt>Autor</dt>
-          <dd>Henry David Thoreau</dd>
-
-          <dt>Ano</dt>
-          <dd>1854</dd>
-
-          <dt>Resumo</dt>
-          <dd>O autor conta os dois anos em que viveu com o mínimo numa cabana à beira de um lago.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Denise Bottmann</dd>
-
-          <dt>Editora</dt>
-          <dd>L&amp;PM</dd>
-
-          <dt>Páginas</dt>
-          <dd>336</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788525420602</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Hamlet</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Teatro, Tragédia</dd>
-
-          <dt>Autor</dt>
-          <dd>William Shakespeare</dd>
-
-          <dt>Ano</dt>
-          <dd>Cerca de 1600</dd>
-
-          <dt>Resumo</dt>
-          <dd>O príncipe da Dinamarca tenta vingar a morte do pai, assassinado pelo próprio irmão.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Lawrence Flores Pereira</dd>
-
-          <dt>Editora</dt>
-          <dd>Penguin-Companhia</dd>
-
-          <dt>Páginas</dt>
-          <dd>320</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788582850145</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>O Estrangeiro</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance</dd>
-
-          <dt>Autor</dt>
-          <dd>Albert Camus</dd>
-
-          <dt>Ano</dt>
-          <dd>1942</dd>
-
-          <dt>Resumo</dt>
-          <dd>Meursault, indiferente a quase tudo, comete um crime e é julgado também pelo jeito de ser.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Valerie Rumjanek</dd>
-
-          <dt>Editora</dt>
-          <dd>Record</dd>
-
-          <dt>Páginas</dt>
-          <dd>128</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788501014863</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>A Nascente</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Romance</dd>
-
-          <dt>Autora</dt>
-          <dd>Ayn Rand</dd>
-
-          <dt>Ano</dt>
-          <dd>1943</dd>
-
-          <dt>Resumo</dt>
-          <dd>O arquiteto Howard Roark prefere perder tudo a abrir mão das próprias ideias.</dd>
-
-          <dt>Tradução</dt>
-          <dd>Márcio Stockler</dd>
-
-          <dt>Editora</dt>
-          <dd>Vide Editorial</dd>
-
-          <dt>Páginas</dt>
-          <dd>929</dd>
-
-          <dt>ISBN</dt>
-          <dd>9788595070646</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ler</dd>
-        </dl>
-      </article>
+        <div class="prateleira">
+        <article class="obra">
+          <details name="livros">
+            <!--
+              <summary> = a parte que fica sempre à vista e que abre a ficha.
+              Aqui ela é a "capa": enquanto não há imagem, ano, título e autor
+              ocupam o lugar dela. <span> = pedaço de texto sem significado próprio,
+              usado só para o CSS conseguir pegar o ano e o autor separados.
+            -->
+            <summary class="capa">
+              <span class="ano">1960</span>
+              <h4>O Sol é para Todos</h4>
+              <span class="autor">Harper Lee</span>
+            </summary>
+            <!--
+              <dl> = "description list" (lista de descrição): pares de rótulo e valor.
+                <dt> = o rótulo, o NOME do campo   (description term)
+                <dd> = o valor daquele campo       (description details)
+
+              REGRA: cada informação diferente ganha o SEU PRÓPRIO <dt>.
+              Um <dt> com vários <dd> só serve quando os valores são do MESMO campo
+              (ex: Gênero → Fantasia, Aventura). Os dois pontos (:) somem, porque a
+              estrutura já diz quem é rótulo e quem é valor.
+
+              Status vem primeiro porque é seu. O resto a API vai conseguir trazer.
+            -->
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">No sul dos Estados Unidos dos anos 1930, a menina Scout vê o pai, advogado, defender um homem negro acusado injustamente.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Beatriz Horta</dd>
+
+              <dt>Editora</dt>
+              <dd>José Olympio</dd>
+
+              <dt>Páginas</dt>
+              <dd>350</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788503009492</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1920</span>
+              <h4>Este Lado do Paraíso</h4>
+              <span class="autor">F. Scott Fitzgerald</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">A juventude de Amory Blaine, entre a universidade, os amores e a desilusão de uma geração marcada pela guerra.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Brenno Silveira</dd>
+
+              <dt>Editora</dt>
+              <dd>BestBolso</dd>
+
+              <dt>Páginas</dt>
+              <dd>352</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788577993017</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1925</span>
+              <h4>O Grande Gatsby</h4>
+              <span class="autor">F. Scott Fitzgerald</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Nick Carraway conta a história do vizinho milionário e misterioso que dá festas enormes por causa de um amor antigo.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Vanessa Barbara</dd>
+
+              <dt>Editora</dt>
+              <dd>Penguin-Companhia</dd>
+
+              <dt>Páginas</dt>
+              <dd>256</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788563560292</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1911</span>
+              <h4>Peter Pan</h4>
+              <span class="autor">J. M. Barrie</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Fantasia</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Wendy e os irmãos voam para a Terra do Nunca com o menino que se recusa a crescer.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Julia Romeu</dd>
+
+              <dt>Editora</dt>
+              <dd>Clássicos Zahar</dd>
+
+              <dt>Páginas</dt>
+              <dd>224</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788537808900</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1959</span>
+              <h4>Uma Ilha de Paz</h4>
+              <span class="autor">John Knowles</span>
+            </summary>
+            <!-- Falta a Tradução: não achei o nome do tradutor. Conferir na folha de rosto do exemplar. -->
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance de formação</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Amizade e rivalidade entre dois alunos de um internato durante a Segunda Guerra Mundial.</dd>
+
+              <dt>Editora</dt>
+              <dd>Record (1979, só em sebo)</dd>
+
+              <dt>Páginas</dt>
+              <dd>160</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1951</span>
+              <h4>O Apanhador no Campo de Centeio</h4>
+              <span class="autor">J. D. Salinger</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance de formação</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Expulso de mais uma escola, Holden Caulfield passa uns dias vagando sozinho por Nova York.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Caetano W. Galindo</dd>
+
+              <dt>Editora</dt>
+              <dd>Todavia</dd>
+
+              <dt>Páginas</dt>
+              <dd>256</dd>
+
+              <dt>ISBN</dt>
+              <dd>9786580309030</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1957</span>
+              <h4>On the Road: Pé na Estrada</h4>
+              <span class="autor">Jack Kerouac</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Sal Paradise e Dean Moriarty cruzam os Estados Unidos atrás de liberdade, jazz e aventura.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Eduardo Bueno</dd>
+
+              <dt>Editora</dt>
+              <dd>L&amp;PM</dd>
+
+              <dt>Páginas</dt>
+              <dd>384</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788525432322</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1959</span>
+              <h4>Almoço Nu</h4>
+              <span class="autor">William S. Burroughs</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance experimental</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Episódios soltos e alucinados na vida de William Lee, um viciado em fuga.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Daniel Pellizzari</dd>
+
+              <dt>Editora</dt>
+              <dd>Companhia das Letras</dd>
+
+              <dt>Páginas</dt>
+              <dd>368</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788535927078</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1854</span>
+              <h4>Walden</h4>
+              <span class="autor">Henry David Thoreau</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Ensaio</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">O autor conta os dois anos em que viveu com o mínimo numa cabana à beira de um lago.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Denise Bottmann</dd>
+
+              <dt>Editora</dt>
+              <dd>L&amp;PM</dd>
+
+              <dt>Páginas</dt>
+              <dd>336</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788525420602</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">Cerca de 1600</span>
+              <h4>Hamlet</h4>
+              <span class="autor">William Shakespeare</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Teatro, Tragédia</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">O príncipe da Dinamarca tenta vingar a morte do pai, assassinado pelo próprio irmão.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Lawrence Flores Pereira</dd>
+
+              <dt>Editora</dt>
+              <dd>Penguin-Companhia</dd>
+
+              <dt>Páginas</dt>
+              <dd>320</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788582850145</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1942</span>
+              <h4>O Estrangeiro</h4>
+              <span class="autor">Albert Camus</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">Meursault, indiferente a quase tudo, comete um crime e é julgado também pelo jeito de ser.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Valerie Rumjanek</dd>
+
+              <dt>Editora</dt>
+              <dd>Record</dd>
+
+              <dt>Páginas</dt>
+              <dd>128</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788501014863</dd>
+            </dl>
+          </details>
+        </article>
+        <article class="obra">
+          <details name="livros">
+            <summary class="capa">
+              <span class="ano">1943</span>
+              <h4>A Nascente</h4>
+              <span class="autor">Ayn Rand</span>
+            </summary>
+            <dl class="dados">
+              <dt>Status</dt>
+              <dd>Quero ler</dd>
+
+              <dt>Gênero</dt>
+              <dd>Romance</dd>
+
+              <dt>Resumo</dt>
+              <dd class="resumo">O arquiteto Howard Roark prefere perder tudo a abrir mão das próprias ideias.</dd>
+
+              <dt>Tradução</dt>
+              <dd>Márcio Stockler</dd>
+
+              <dt>Editora</dt>
+              <dd>Vide Editorial</dd>
+
+              <dt>Páginas</dt>
+              <dd>929</dd>
+
+              <dt>ISBN</dt>
+              <dd>9788595070646</dd>
+            </dl>
+          </details>
+        </article>
+        </div>
+      </div>
 
     </section>
     <!-- ================= FIM DA SEÇÃO: LIVROS ================== -->
@@ -589,54 +532,12 @@
       então o padrão é usar só letras minúsculas, números e hífen (ex: "minhas-series").
     -->
     <section id="series">
-
       <h2>Séries</h2>
 
-      <p>As séries que acompanho, maratonei ou larguei no meio.</p>
-
-      <article>
-        <!-- TROQUE pelas suas séries de verdade -->
-        <h3>Nome da Série 1</h3>
-
-        <!--
-          Ficha técnica com <dl>, mesmo padrão dos Livros (explicação completa lá):
-          <dt> = rótulo, <dd> = valor. Uma informação = um par.
-        -->
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Drama</dd>
-
-          <dt>Temporadas</dt>
-          <dd>3</dd>
-
-          <dt>Onde assisto</dt>
-          <dd>Nome do streaming</dd>
-
-          <dt>Status</dt>
-          <dd>Assistindo</dd>
-        </dl>
-
-        <p><em>Minha opinião curta sobre a série.</em></p>
-      </article>
-
-      <article>
-        <h3>Nome da Série 2</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Comédia</dd>
-
-          <dt>Temporadas</dt>
-          <dd>5</dd>
-
-          <dt>Onde assisto</dt>
-          <dd>Nome do streaming</dd>
-
-          <dt>Status</dt>
-          <dd>Terminei</dd>
-        </dl>
-        <p><em>Minha opinião curta sobre a série.</em></p>
-      </article>
-
+      <div class="conteudo">
+        <!-- Para o primeiro item, copie o molde de Livros e troque os campos: Temporadas, Onde assisto, Gênero, Status. Depois apague esta frase. -->
+        <p class="vazio">Nenhuma série no catálogo ainda.</p>
+      </div>
     </section>
     <!-- ================= FIM DA SEÇÃO: SÉRIES ================== -->
 
@@ -648,43 +549,12 @@
       A ordem dos links no menu acompanha a ordem das seções na página.
     -->
     <section id="filmes">
-      <!-- <h2> = título da seção. Ele e a frase de apresentação ficam FORA dos <article> -->
       <h2>Filmes</h2>
-      <p>Os filmes que assisti ou quero assistir.</p>
 
-      <!-- Cada filme = um <article>, com o mesmo molde de Livros, Séries e Jogos -->
-      <article>
-        <!-- TROQUE pelos seus filmes de verdade -->
-        <h3>Nome do Filme 1</h3>
-
-        <!-- Ficha técnica: um par <dt> (rótulo) + <dd> (valor) por informação -->
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Ação</dd>
-
-          <dt>Ano</dt>
-          <dd>2021</dd>
-
-          <dt>Status</dt>
-          <dd>Assistido</dd>
-        </dl>
-        <p><em>Minha opinião curta sobre o filme.</em></p>
-      </article>
-
-      <article>
-        <h3>Nome do Filme 2</h3>
-        <dl>
-          <dt>Gênero</dt>
-          <dd>Comédia</dd>
-
-          <dt>Ano</dt>
-          <dd>2020</dd>
-
-          <dt>Status</dt>
-          <dd>Quero assistir</dd>
-        </dl>
-        <p><em>Minha opinião curta sobre o filme.</em></p>
-      </article>
+      <div class="conteudo">
+        <!-- Para o primeiro item, copie o molde de Livros e troque os campos: Direção, Duração, Gênero, Status. Depois apague esta frase. -->
+        <p class="vazio">Nenhum filme no catálogo ainda.</p>
+      </div>
     </section>
     <!-- ================= FIM DA SEÇÃO: FILMES ================== -->
 
@@ -695,34 +565,12 @@
       id="jogos" é o destino do link <a href="#jogos"> do menu.
     -->
     <section id="jogos">
-      <!-- <h2> = título da seção (o "capítulo" Jogos) -->
       <h2>Jogos</h2>
-      <!-- Frase de apresentação da seção -->
-      <p>Os jogos que estou jogando, já joguei ou quero jogar.</p>
-      <!-- Cada jogo é um <article>: um bloco independente, como cada livro e cada série. -->
-      <article>
 
-        <!-- <h3> = nome do jogo. TROQUE pelos seus jogos de verdade -->
-        <h3>Nome do Jogo 1</h3>
-
-        <!--
-          Ficha técnica do jogo com <dl> (lista de descrição), igual nas Séries:
-          <dt> = rótulo, <dd> = valor.
-        -->
-        <dl>
-          <dt>Plataforma</dt>
-          <dd>PC</dd>
-
-          <dt>Gênero</dt>
-          <dd>Ação/Aventura</dd>
-
-          <dt>Status</dt>
-          <dd>Jogando</dd>
-        </dl>
-
-        <!-- Sua opinião, em itálico com <em> -->
-        <p><em>Minha opinião curta sobre o jogo.</em></p>
-      </article>
+      <div class="conteudo">
+        <!-- Para o primeiro item, copie o molde de Livros e troque os campos: Plataforma, Gênero, Status. Depois apague esta frase. -->
+        <p class="vazio">Nenhum jogo no catálogo ainda.</p>
+      </div>
     </section>
     <!-- ================= FIM DA SEÇÃO: JOGOS ================== -->
 
@@ -735,405 +583,468 @@
     -->
     <section id="musicas">
       <h2>Músicas</h2>
-      <p>As músicas que ouço, já ouvi ou quero ouvir.</p>
-
-      <!--
-        MÚSICAS DO LIVRO "As Vantagens de Ser Invisível".
-        As 13 primeiras estão na ordem da fita "One Winter", que o Charlie grava
-        pro Patrick. As outras aparecem soltas nas cartas.
-        Campo novo: "No livro" diz onde a música aparece na história.
-        Ainda sem o <p><em> de opinião: ele entra depois que eu ouvir cada uma.
-      -->
-      <article>
-        <h3>Asleep</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>The Smiths</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock alternativo</dd>
-
-          <dt>Álbum</dt>
-          <dd>Lado B do single The Boy with the Thorn in His Side</dd>
 
-          <dt>Ano</dt>
-          <dd>1985</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter" (abre e fecha a fita)</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Vapour Trail</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Ride</dd>
-
-          <dt>Gênero</dt>
-          <dd>Shoegaze</dd>
-
-          <dt>Álbum</dt>
-          <dd>Nowhere</dd>
-
-          <dt>Ano</dt>
-          <dd>1990</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Scarborough Fair</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Simon &amp; Garfunkel</dd>
-
-          <dt>Gênero</dt>
-          <dd>Folk</dd>
-
-          <dt>Álbum</dt>
-          <dd>Parsley, Sage, Rosemary and Thyme</dd>
-
-          <dt>Ano</dt>
-          <dd>1966</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>A Whiter Shade of Pale</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Procol Harum</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>Single</dd>
-
-          <dt>Ano</dt>
-          <dd>1967</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Time of No Reply</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Nick Drake</dd>
-
-          <dt>Gênero</dt>
-          <dd>Folk</dd>
-
-          <dt>Álbum</dt>
-          <dd>Time of No Reply (coletânea póstuma)</dd>
-
-          <dt>Ano</dt>
-          <dd>Gravada em 1968</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Dear Prudence</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>The Beatles</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>The Beatles (Álbum Branco)</dd>
-
-          <dt>Ano</dt>
-          <dd>1968</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Gypsy</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Suzanne Vega</dd>
-
-          <dt>Gênero</dt>
-          <dd>Folk</dd>
-
-          <dt>Álbum</dt>
-          <dd>Solitude Standing</dd>
-
-          <dt>Ano</dt>
-          <dd>1987</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Nights in White Satin</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>The Moody Blues</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>Days of Future Passed</dd>
-
-          <dt>Ano</dt>
-          <dd>1967</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Daydream</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>The Smashing Pumpkins</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock alternativo</dd>
-
-          <dt>Álbum</dt>
-          <dd>Gish</dd>
-
-          <dt>Ano</dt>
-          <dd>1991</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Dusk</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Genesis</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock progressivo</dd>
-
-          <dt>Álbum</dt>
-          <dd>Trespass</dd>
-
-          <dt>Ano</dt>
-          <dd>1970</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>MLK</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>U2</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>The Unforgettable Fire</dd>
-
-          <dt>Ano</dt>
-          <dd>1984</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Blackbird</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>The Beatles</dd>
-
-          <dt>Gênero</dt>
-          <dd>Folk</dd>
-
-          <dt>Álbum</dt>
-          <dd>The Beatles (Álbum Branco)</dd>
-
-          <dt>Ano</dt>
-          <dd>1968</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Landslide</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Fleetwood Mac</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>Fleetwood Mac</dd>
-
-          <dt>Ano</dt>
-          <dd>1975</dd>
-
-          <dt>No livro</dt>
-          <dd>Fita "One Winter"</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Something</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>The Beatles</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>Abbey Road</dd>
-
-          <dt>Ano</dt>
-          <dd>1969</dd>
-
-          <dt>No livro</dt>
-          <dd>O compacto que Charlie dá para Sam</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Smells Like Teen Spirit</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Nirvana</dd>
-
-          <dt>Gênero</dt>
-          <dd>Grunge</dd>
-
-          <dt>Álbum</dt>
-          <dd>Nevermind</dd>
-
-          <dt>Ano</dt>
-          <dd>1991</dd>
-
-          <dt>No livro</dt>
-          <dd>Citada nas cartas</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Another Brick in the Wall, Part 2</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Pink Floyd</dd>
-
-          <dt>Gênero</dt>
-          <dd>Rock progressivo</dd>
-
-          <dt>Álbum</dt>
-          <dd>The Wall</dd>
-
-          <dt>Ano</dt>
-          <dd>1979</dd>
-
-          <dt>No livro</dt>
-          <dd>Citada nas cartas</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
-
-      <article>
-        <h3>Broken Wings</h3>
-        <dl>
-          <dt>Artista</dt>
-          <dd>Mr. Mister</dd>
-
-          <dt>Gênero</dt>
-          <dd>Pop rock</dd>
-
-          <dt>Álbum</dt>
-          <dd>Welcome to the Real World</dd>
-
-          <dt>Ano</dt>
-          <dd>1985</dd>
-
-          <dt>No livro</dt>
-          <dd>Citada nas cartas</dd>
-
-          <dt>Status</dt>
-          <dd>Quero ouvir</dd>
-        </dl>
-      </article>
+      <div class="conteudo">
+        <h3>One Winter</h3>
+        <p>A fita que o Charlie grava para o Patrick, na ordem do livro.</p>
+
+        <!--
+          <ol> = lista ordenada (com números). Use quando a ORDEM importa, como numa fita.
+          A última faixa repete a primeira, igual no livro, por isso não tem ficha própria.
+        -->
+        <ol class="faixas">
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Asleep</h4>
+                  <span class="autor">The Smiths</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock alternativo</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Lado B do single The Boy with the Thorn in His Side</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1985</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter" (abre e fecha a fita)</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Vapour Trail</h4>
+                  <span class="autor">Ride</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Shoegaze</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Nowhere</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1990</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Scarborough Fair</h4>
+                  <span class="autor">Simon &amp; Garfunkel</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Folk</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Parsley, Sage, Rosemary and Thyme</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1966</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>A Whiter Shade of Pale</h4>
+                  <span class="autor">Procol Harum</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Single</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1967</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Time of No Reply</h4>
+                  <span class="autor">Nick Drake</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Folk</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Time of No Reply (coletânea póstuma)</dd>
+
+                  <dt>Ano</dt>
+                  <dd>Gravada em 1968</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Dear Prudence</h4>
+                  <span class="autor">The Beatles</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>The Beatles (Álbum Branco)</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1968</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Gypsy</h4>
+                  <span class="autor">Suzanne Vega</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Folk</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Solitude Standing</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1987</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Nights in White Satin</h4>
+                  <span class="autor">The Moody Blues</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Days of Future Passed</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1967</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Daydream</h4>
+                  <span class="autor">The Smashing Pumpkins</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock alternativo</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Gish</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1991</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Dusk</h4>
+                  <span class="autor">Genesis</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock progressivo</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Trespass</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1970</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>MLK</h4>
+                  <span class="autor">U2</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>The Unforgettable Fire</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1984</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Blackbird</h4>
+                  <span class="autor">The Beatles</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Folk</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>The Beatles (Álbum Branco)</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1968</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Landslide</h4>
+                  <span class="autor">Fleetwood Mac</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Fleetwood Mac</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1975</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Fita "One Winter"</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li class="repetida">Asleep, de novo</li>
+        </ol>
+
+        <h3>Soltas nas cartas</h3>
+        <p>Outras que aparecem no livro.</p>
+
+        <!-- Aqui a ordem não importa, então é <ul>, a lista sem números. -->
+        <ul class="faixas">
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Something</h4>
+                  <span class="autor">The Beatles</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Abbey Road</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1969</dd>
+
+                  <dt>No livro</dt>
+                  <dd>O compacto que Charlie dá para Sam</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Smells Like Teen Spirit</h4>
+                  <span class="autor">Nirvana</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Grunge</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Nevermind</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1991</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Citada nas cartas</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Another Brick in the Wall, Part 2</h4>
+                  <span class="autor">Pink Floyd</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Rock progressivo</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>The Wall</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1979</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Citada nas cartas</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article>
+              <details name="musicas">
+                <summary>
+                  <h4>Broken Wings</h4>
+                  <span class="autor">Mr. Mister</span>
+                </summary>
+                <dl class="dados">
+                  <dt>Status</dt>
+                  <dd>Quero ouvir</dd>
+
+                  <dt>Gênero</dt>
+                  <dd>Pop rock</dd>
+
+                  <dt>Álbum</dt>
+                  <dd>Welcome to the Real World</dd>
+
+                  <dt>Ano</dt>
+                  <dd>1985</dd>
+
+                  <dt>No livro</dt>
+                  <dd>Citada nas cartas</dd>
+                </dl>
+              </details>
+            </article>
+          </li>
+        </ul>
+      </div>
     </section>
     <!-- ================= FIM DA SEÇÃO: MÚSICAS ================== -->
 
