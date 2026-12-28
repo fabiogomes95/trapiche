@@ -57,7 +57,7 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 - **Em andamento (`.andamento`):** borda no acento, sempre com o grupo ou o status em texto.
 - **Faixas (`.faixas`):** músicas. `<ol>` na fita, `<ul>` nas avulsas. A faixa aberta mostra a capa do disco em 1:1, com até 176px.
 - **Ficha aberta (`.dados`):** rótulo e valor lado a lado, com o status primeiro.
-- **Ícone (`icones/icone.svg`):** o armazém sobre as estacas do cais, claro sobre o azul do acento. Mudou o SVG, gere os PNG de novo.
+- **Ícone (`icones/icone.svg`):** o "T" do título em tinta escura sobre a cartolina, com um traço azul. Sem desenho de prédio ou livro. Mudou o SVG, gere os PNG de novo.
 - **Vazio (`.vazio`):** uma frase.
 - Abrir e fechar é `<details>` nativo. Só uma ficha por grupo fica aberta.
 

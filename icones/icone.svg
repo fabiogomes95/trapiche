@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Fundo: o azul de carimbo (acento do tema claro) -->
-  <rect width="512" height="512" fill="#2B4C9B"/>
-  <!-- O trapiche num traço só: telhado, paredes, piso do cais e quatro estacas -->
-  <path fill="#F4F6F2" d="M256 112 400 196V336H420V364H396V412H368V364H314V412H286V364H226V412H198V364H144V412H116V364H92V336H112V196Z"/>
-  <!-- O portão, da cor do fundo -->
-  <path fill="#2B4C9B" d="M184 228H328V336H184Z"/>
+  <!-- Fundo: a cartolina do site (fundo do tema claro) -->
+  <rect width="512" height="512" fill="#E6E9E5"/>
+  <!-- O "T" do título, na Literata, já transformado em desenho -->
+  <path fill="#1C2320" d="M196.3 350V326.6L218.9 323.6Q225.4 322.8 227.4 318.6Q229.4 314.5 229.4 307.3V153H218.2Q208.6 153 202.1 155Q195.5 157 190.7 162.2Q185.9 167.3 182.2 176.5Q178.6 185.7 174.6 200.2L144 194.2L154.9 126H357.6L368 194.3L337.4 200.2Q333.6 185.7 329.8 176.4Q326.1 167.1 321.4 162Q316.6 156.9 310.2 155Q303.8 153 294.9 153H282.9V307.9Q282.9 314.8 284.6 318.7Q286.4 322.6 293.8 323.6L316 326.6V350Z"/>
+  <!-- O traço no azul de carimbo -->
+  <rect x="144" y="384" width="224" height="16" fill="#2B4C9B"/>
 </svg>
