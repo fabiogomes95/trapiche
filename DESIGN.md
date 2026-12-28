@@ -9,7 +9,7 @@ Status: **regras prontas, direção em aberto.** O CSS só começa depois que a 
 - **Referências:** a decidir. Pelo menos duas, e de preferência que não sejam sites: capa de disco, livro, jogo, revista.
 - **Cor que tem que entrar:** a decidir
 - **Cor proibida:** a decidir
-- **Fundo:** claro ou escuro, a decidir
+- **Fundo:** claro e escuro, seguindo o sistema (decidido em 28/12/2026)
 
 **Teste:** trocando o nome e os textos, o site serviria para qualquer outra pessoa? Se sim, está genérico.
 
@@ -27,6 +27,7 @@ Tudo vira token no `:root` do `style.css`. Nenhuma cor é escrita fora desse blo
 | `--acento` | a decidir | Link, foco e item em destaque (10%) |
 
 - Um acento só.
+- Cada token tem valor para o claro (`:root`) e para o escuro (`prefers-color-scheme: dark`). Cor nova entra nos dois.
 - Contraste mínimo de 4,5 para texto e 3,0 para bordas de controle (WCAG AA).
 - Status (`Lido`, `Quero ler`) é sempre texto. A cor pode reforçar, nunca explicar sozinha.
 

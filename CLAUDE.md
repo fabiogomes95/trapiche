@@ -6,9 +6,10 @@ Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também �
 - `DESIGN.md`: fonte de verdade do visual. Leia antes de mexer em qualquer CSS.
 
 ## Quem faz o quê
-- **O Fabio escreve as tags e o CSS.** O Claude revisa e dá dicas, sem entregar a resposta pronta.
+- **HTML e JavaScript: o Fabio escreve.** O Claude revisa e dá dicas, sem entregar a resposta pronta.
+- **CSS: o Claude escreve e explica.** Um passo por vez, com o motivo de cada regra nos comentários e um resumo do que ela ensina.
 - **O Claude escreve** os comentários didáticos, arruma o recuo e preenche conteúdo (fichas de livro, música etc.) quando o Fabio pede.
-- Só entregar código pronto de layout ou estilo se o Fabio pedir isso com todas as letras.
+- Escolha de clima, cor e fonte é do Fabio. O Claude propõe, ele decide.
 - Um pedaço por vez: cada passo ensina uma coisa nova.
 
 ## Código

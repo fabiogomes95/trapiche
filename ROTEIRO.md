@@ -65,6 +65,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
+- **No CSS, o Claude escreve e me explica**, um passo por vez (decidido em 28/12/2026).
 - **O Claude escreve os comentários didáticos** depois que a estrutura estiver certa.
 - **O Claude cuida do recuo (indentação)** do arquivo. Eu foco na lógica.
 
@@ -143,6 +144,6 @@ git push
 
 ### Se for usar o Claude de novo
 Abra a pasta do projeto e diga algo como:
-> "Leia o ROTEIRO.md inteiro, principalmente 'Onde paramos', 'Regras do projeto' e 'Como estamos trabalhando'. Vamos continuar do próximo passo (começar o CSS) seguindo essas regras: eu escrevo o código, você revisa com dicas sem me dar a resposta pronta, e depois escreve os comentários didáticos e arruma o recuo. Commits sem coautoria do Claude."
+> "Leia o ROTEIRO.md inteiro, principalmente 'Onde paramos', 'Regras do projeto' e 'Como estamos trabalhando'. Vamos continuar do próximo passo (começar o CSS) seguindo essas regras: no HTML, eu escrevo e você revisa com dicas; no CSS, você escreve um passo por vez e me explica. Commits sem coautoria do Claude."
 
 **No fim de cada sessão:** pedir pro Claude atualizar a parte "📍 ONDE PARAMOS" e o "O que já foi feito".
