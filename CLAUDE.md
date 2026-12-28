@@ -25,7 +25,7 @@ Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também �
 - Opinião, nota e status são do Fabio. Nunca inventar.
 - Dado que não foi confirmado fica de fora ou vira comentário no código.
 - Sem letra de música e sem trecho longo de livro. Resumo com palavras próprias e sem spoiler.
-- Capa vem de API, pelo identificador da obra (livro: ISBN na Open Library). Não baixar imagem para o repositório.
+- Capa vem de API, pelo identificador da obra (livro: ISBN na Open Library; disco: release group do MusicBrainz no Cover Art Archive). Não baixar imagem para o repositório.
 
 ## Antes de concluir
 - Conferir em 360, 768 e 1366 px, sem rolagem horizontal, e navegar só com o teclado.

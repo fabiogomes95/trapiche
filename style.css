@@ -377,6 +377,20 @@ ol.faixas > li::before {
 }
 
 
+/*
+  Faixa aberta: capa do disco e ficha. No celular, uma embaixo da outra.
+  A capa é quadrada porque disco é quadrado: só limitamos a largura.
+*/
+.disco {
+  padding-bottom: 8px;
+}
+
+.disco img {
+  display: block;
+  max-width: 176px;
+}
+
+
 /* ==================== 8. FICHA ABERTA ==================== */
 
 /* Duas colunas: a do rótulo tem o tamanho do maior rótulo; a do valor, o resto. */
@@ -428,6 +442,18 @@ ol.faixas > li::before {
 
   .obra .dados {
     padding-top: 0;
+  }
+
+  /* Disco e ficha lado a lado. */
+  .disco {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 8px 0 24px;
+  }
+
+  .disco .dados {
+    padding: 0;
   }
 }
 

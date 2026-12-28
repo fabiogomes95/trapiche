@@ -55,11 +55,11 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 - **Prateleira (`.prateleira`):** livros, filmes e séries, em 2:3. A ficha aberta ocupa a linha inteira.
 - **Capa (`.capa img`):** fica por cima da ficha escrita, inteira e apoiada na base. Se a imagem falhar, a ficha aparece.
 - **Em andamento (`.andamento`):** borda no acento, sempre com o grupo ou o status em texto.
-- **Faixas (`.faixas`):** músicas. `<ol>` na fita, `<ul>` nas avulsas.
+- **Faixas (`.faixas`):** músicas. `<ol>` na fita, `<ul>` nas avulsas. A faixa aberta mostra a capa do disco em 1:1, com até 176px.
 - **Ficha aberta (`.dados`):** rótulo e valor lado a lado, com o status primeiro.
 - **Vazio (`.vazio`):** uma frase.
 - Abrir e fechar é `<details>` nativo. Só uma ficha por grupo fica aberta.
 
 ## 6. Ainda não existe
 
-- Capas de álbum, filme, série e jogo, filtros, nota e favorito. Álbum em 1:1 e jogo na proporção da caixa entram junto com o primeiro item de cada um.
+- Capas de filme, série e jogo, filtros, nota e favorito. O jogo na proporção da caixa entra junto com o primeiro item.

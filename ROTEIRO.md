@@ -62,6 +62,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] *Capitães da Areia*, *As Vantagens de Ser Invisível* e *Grande Sertão: Veredas* no grupo "Lendo"
 - [x] O site mudou de nome: de Hobby Hub para **Trapiche**
 - [x] Capas de 7 livros pela Open Library, com `<img>` e o ISBN, sem JavaScript
+- [x] Capas dos discos nas 17 músicas, pelo Cover Art Archive
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
