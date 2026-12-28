@@ -154,6 +154,7 @@ h1 {
 }
 
 header p {
+  text-wrap: balance; /* não deixa uma palavra sozinha na última linha */
   margin-top: 8px;
   color: var(--apoio);
 }
@@ -250,6 +251,7 @@ footer {
 */
 .capa {
   position: relative; /* a imagem da capa se posiciona em relação à ficha */
+  overflow: hidden; /* nada da capa passa da borda */
   display: flex;
   flex-direction: column; /* empilha: ano, título, autor */
   aspect-ratio: 2 / 3;
@@ -273,6 +275,13 @@ footer {
   max-width: 100%;
   max-height: 100%;
   margin: 0 auto;
+  /*
+    Não é sombra de enfeite: são cópias da área da imagem, na cor da ficha,
+    deslocadas para cima e para os lados. Elas tampam o texto que apareceria
+    na sobra quando a capa é mais baixa ou mais estreita que 2:3.
+    Imagem com erro tem tamanho zero, então não tampa nada.
+  */
+  box-shadow: 0 -64px var(--superficie), 24px 0 var(--superficie), -24px 0 var(--superficie);
 }
 
 .capa h4 {
