@@ -1,6 +1,6 @@
 # Hobby Hub
 
-Site pessoal sobre meus livros, séries, filmes e jogos, feito para estudar
+Site pessoal sobre meus livros, séries, filmes, jogos e músicas, feito para estudar
 desenvolvimento web um passo de cada vez.
 
 A base em HTML está pronta. O próximo passo é o CSS.

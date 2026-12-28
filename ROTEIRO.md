@@ -1,7 +1,7 @@
 # Hobby Hub: roteiro de estudos
 
 Site pessoal pra estudar desenvolvimento web, montado **pedaço por pedaço**.
-Tema: meus livros, séries, filmes e jogos.
+Tema: meus livros, séries, filmes, jogos e músicas.
 
 ---
 
@@ -54,6 +54,10 @@ Tema: meus livros, séries, filmes e jogos.
 - [x] **Livros padronizados com `<dl>`** (feito por mim, revisado): título no `<h3>` dentro do `<article>`, um par `<dt>`+`<dd>` por informação; campos novos Resumo e Páginas
 - [x] Git iniciado e projeto no GitHub (o push eu faço manualmente)
 - [x] **✅ FASE HTML BASE CONCLUÍDA**
+
+### Sessão 2 (28/12/2026)
+- [x] **Livros:** os 12 da lista do Charlie (*As Vantagens de Ser Invisível*) como "Quero ler", com Tradução, Editora e ISBN (preenchidos pelo Claude)
+- [x] **Seção Músicas** nova, com link no menu e as 17 músicas do livro como "Quero ouvir" (feita pelo Claude no molde das outras)
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
