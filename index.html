@@ -79,7 +79,7 @@
     <!-- <span> com a contagem: escrita à mão por enquanto. Mudou a lista, mude o número. -->
     <ul class="menu">
       <!-- <li> = item de lista. <a href="#id"> = link que pula pra uma seção da própria página -->
-      <li><a href="#livros">Livros</a> <span>12</span></li>
+      <li><a href="#livros">Livros</a> <span>13</span></li>
       <li><a href="#series">Séries</a></li>
       <li><a href="#filmes">Filmes</a></li>
       <li><a href="#jogos">Jogos</a></li>
@@ -118,6 +118,32 @@
       -->
       <div class="conteudo">
         <!-- <h3> = um grupo dentro da seção. Quando você terminar um livro, crie o grupo "Lidos". -->
+        <h3>Lendo</h3>
+
+        <div class="prateleira">
+          <!-- Um elemento pode ter duas classes, separadas por espaço. "andamento" acende o azul. -->
+          <article class="obra andamento">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1937</span>
+                <h4>Capitães da Areia</h4>
+                <span class="autor">Jorge Amado</span>
+              </summary>
+              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
+              <dl class="dados">
+                <dt>Status</dt>
+                <dd>Lendo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Em Salvador, um bando de meninos de rua vive de furtos, dorme num trapiche abandonado e cuida uns dos outros.</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+
         <h3>Quero ler</h3>
         <p>Os livros que o Charlie lê em <cite>As Vantagens de Ser Invisível</cite>.</p>
         <!-- <cite> = título de uma obra citada (livro, filme, disco). -->

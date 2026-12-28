@@ -59,6 +59,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] **CLAUDE.md, DESIGN.md e skill `media-catalog-design`:** regras do projeto e do visual
 - [x] **Primeiro CSS** (feito pelo Claude, comentado): tokens, tema escuro, prateleira 2:3, lista de faixas e ficha que abre
 - [x] HTML reorganizado: `<details>`, grupos com `<h3>` e obras com `<h4>`. As fichas falsas saíram
+- [x] *Capitães da Areia* no grupo "Lendo"
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.

@@ -52,6 +52,7 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 
 - **Índice (`.menu`):** links em texto corrido, com a contagem. O número é escrito à mão até a fase do JavaScript.
 - **Prateleira (`.prateleira`):** livros, filmes e séries, em 2:3. A ficha aberta ocupa a linha inteira.
+- **Em andamento (`.andamento`):** borda no acento, sempre com o grupo ou o status em texto.
 - **Faixas (`.faixas`):** músicas. `<ol>` na fita, `<ul>` nas avulsas.
 - **Ficha aberta (`.dados`):** rótulo e valor lado a lado, com o status primeiro.
 - **Vazio (`.vazio`):** uma frase.

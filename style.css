@@ -217,7 +217,7 @@ h3 {
 }
 
 /* + = "o que vem logo depois". O grupo que segue uma lista ganha distância. */
-.faixas + h3 {
+.faixas + h3, .prateleira + h3 {
   margin-top: 48px;
 }
 
@@ -292,6 +292,11 @@ summary::-webkit-details-marker {
 */
 .obra:has([open]) {
   grid-column: 1 / -1;
+}
+
+/* O azul marca o que está em andamento. É a única cor da prateleira. */
+.andamento .capa {
+  border-color: var(--acento);
 }
 
 .obra [open] .capa {
