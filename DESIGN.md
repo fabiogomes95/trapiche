@@ -1,4 +1,4 @@
-# Design do Hobby Hub
+# Design do Trapiche
 
 Status: **direção aprovada em 28/12/2026.** Os valores vivem no `style.css`. Este arquivo diz quando usar cada um. O método e as proibições estão na skill [`media-catalog-design`](.claude/skills/media-catalog-design/SKILL.md).
 
@@ -7,6 +7,7 @@ Status: **direção aprovada em 28/12/2026.** Os valores vivem no `style.css`. E
 Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máquina e azul de carimbo.
 
 - **O que fica na memória:** a obra sem capa é uma ficha composta só com tipografia, no formato real da mídia.
+- **Nome:** o trapiche é o armazém no cais onde os Capitães da Areia dormem e guardam o que é deles.
 - **Fundo:** claro e escuro, seguindo o sistema.
 - **Do KDE, só o comportamento:** tema do sistema, densidade e uso por teclado. O visual não copia o Breeze.
 
@@ -52,6 +53,7 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 
 - **Índice (`.menu`):** links em texto corrido, com a contagem. O número é escrito à mão até a fase do JavaScript.
 - **Prateleira (`.prateleira`):** livros, filmes e séries, em 2:3. A ficha aberta ocupa a linha inteira.
+- **Capa (`.capa img`):** fica por cima da ficha escrita, inteira e apoiada na base. Se a imagem falhar, a ficha aparece.
 - **Em andamento (`.andamento`):** borda no acento, sempre com o grupo ou o status em texto.
 - **Faixas (`.faixas`):** músicas. `<ol>` na fita, `<ul>` nas avulsas.
 - **Ficha aberta (`.dados`):** rótulo e valor lado a lado, com o status primeiro.
@@ -60,4 +62,4 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 
 ## 6. Ainda não existe
 
-- Capas (API, fase 4), filtros, nota e favorito. Álbum em 1:1 e jogo na proporção da caixa entram junto com o primeiro item de cada um.
+- Capas de álbum, filme, série e jogo, filtros, nota e favorito. Álbum em 1:1 e jogo na proporção da caixa entram junto com o primeiro item de cada um.

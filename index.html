@@ -33,11 +33,10 @@
     mostra embaixo do título nos resultados de busca, e que aparece quando alguém
     compartilha o link (WhatsApp, Discord...). Ideal: uma frase de até ~150 caracteres.
   -->
-  <meta name="description" content="Catálogo do Fabio: livros, séries, filmes, jogos e músicas.">
+  <meta name="description" content="Livros, séries, filmes, jogos e músicas que o Fabio guarda.">
 
   <!-- <title> = o texto que aparece na ABA do navegador (não na página) -->
-  <!-- TROQUE "Hobby Hub" pelo nome que você escolher pro site -->
-  <title>Hobby Hub</title>
+  <title>Trapiche</title>
 
   <!--
     <link rel="stylesheet"> = liga o CSS à página. O href é o caminho do arquivo.
@@ -58,12 +57,12 @@
   -->
   <header>
     <!-- <h1> = título principal da página. Só deve existir UM <h1> por página. -->
-    <!-- TROQUE "Hobby Hub" pelo nome que você escolher -->
+    <!-- Trapiche = o armazém no cais onde os Capitães da Areia dormem e guardam o que é deles. -->
     <!-- id="topo" = destino do link "Voltar ao topo" lá do rodapé -->
-    <h1 id="topo">Hobby Hub</h1>
+    <h1 id="topo">Trapiche</h1>
 
     <!-- <p> = parágrafo simples, aqui usado como subtítulo/descrição curta -->
-    <p>Catálogo do Fabio: livros, séries, filmes, jogos e músicas.</p>
+    <p>Livros, séries, filmes, jogos e músicas que o Fabio guarda.</p>
   </header>
 
   <!--
@@ -79,7 +78,7 @@
     <!-- <span> com a contagem: escrita à mão por enquanto. Mudou a lista, mude o número. -->
     <ul class="menu">
       <!-- <li> = item de lista. <a href="#id"> = link que pula pra uma seção da própria página -->
-      <li><a href="#livros">Livros</a> <span>13</span></li>
+      <li><a href="#livros">Livros</a> <span>15</span></li>
       <li><a href="#series">Séries</a></li>
       <li><a href="#filmes">Filmes</a></li>
       <li><a href="#jogos">Jogos</a></li>
@@ -142,6 +141,48 @@
               </dl>
             </details>
           </article>
+
+          <article class="obra andamento">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1999</span>
+                <h4>As Vantagens de Ser Invisível</h4>
+                <span class="autor">Stephen Chbosky</span>
+              </summary>
+              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
+              <dl class="dados">
+                <dt>Status</dt>
+                <dd>Lendo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance epistolar</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Em cartas para um amigo que não conhece, Charlie conta o primeiro ano do ensino médio, entre amizades novas, livros, música e lembranças difíceis.</dd>
+              </dl>
+            </details>
+          </article>
+
+          <article class="obra andamento">
+            <details name="livros">
+              <summary class="capa">
+                <span class="ano">1956</span>
+                <h4>Grande Sertão: Veredas</h4>
+                <span class="autor">João Guimarães Rosa</span>
+              </summary>
+              <!-- Faltam Editora, Páginas e ISBN: copiar do exemplar que estou lendo. -->
+              <dl class="dados">
+                <dt>Status</dt>
+                <dd>Lendo</dd>
+
+                <dt>Gênero</dt>
+                <dd>Romance</dd>
+
+                <dt>Resumo</dt>
+                <dd class="resumo">Riobaldo, ex-jagunço, conta a um visitante a vida no sertão: as guerras, a dúvida sobre um pacto com o diabo e o amor por Diadorim.</dd>
+              </dl>
+            </details>
+          </article>
         </div>
 
         <h3>Quero ler</h3>
@@ -171,6 +212,15 @@
               <span class="ano">1960</span>
               <h4>O Sol é para Todos</h4>
               <span class="autor">Harper Lee</span>
+              <!--
+                <img> = imagem. O src é o endereço dela: aqui, a Open Library acha a capa
+                pelo ISBN. default=false = "se não tiver a capa, dê erro", e aí a ficha
+                escrita, que está por baixo, continua aparecendo.
+                alt = descrição para quem não vê a imagem. Fica vazio porque o título
+                e o autor já estão escritos logo acima.
+                loading="lazy" = só baixa quando a imagem está perto de aparecer.
+              -->
+              <img src="https://covers.openlibrary.org/b/isbn/9788503009492-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <!--
               <dl> = "description list" (lista de descrição): pares de rótulo e valor.
@@ -245,6 +295,7 @@
               <span class="ano">1925</span>
               <h4>O Grande Gatsby</h4>
               <span class="autor">F. Scott Fitzgerald</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9788563560292-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <dl class="dados">
               <dt>Status</dt>
@@ -276,6 +327,7 @@
               <span class="ano">1911</span>
               <h4>Peter Pan</h4>
               <span class="autor">J. M. Barrie</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9788537808900-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <dl class="dados">
               <dt>Status</dt>
@@ -333,6 +385,7 @@
               <span class="ano">1951</span>
               <h4>O Apanhador no Campo de Centeio</h4>
               <span class="autor">J. D. Salinger</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9786580309030-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <dl class="dados">
               <dt>Status</dt>
@@ -426,6 +479,7 @@
               <span class="ano">1854</span>
               <h4>Walden</h4>
               <span class="autor">Henry David Thoreau</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9788525420602-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <dl class="dados">
               <dt>Status</dt>
@@ -457,6 +511,7 @@
               <span class="ano">Cerca de 1600</span>
               <h4>Hamlet</h4>
               <span class="autor">William Shakespeare</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9788582850145-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <dl class="dados">
               <dt>Status</dt>
@@ -488,6 +543,7 @@
               <span class="ano">1942</span>
               <h4>O Estrangeiro</h4>
               <span class="autor">Albert Camus</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9788501014863-L.jpg?default=false" alt="" loading="lazy">
             </summary>
             <dl class="dados">
               <dt>Status</dt>
@@ -1105,6 +1161,8 @@
       Link EXTERNO: o href leva um endereço completo (https://...) em vez de #id.
       target="_blank" = abre numa aba nova, então quem visita não sai do seu site.
     -->
+    <!-- Crédito de quem fornece as capas dos livros. -->
+    <p>Capas dos livros: <a href="https://openlibrary.org" target="_blank">Open Library</a></p>
     <p><a href="https://github.com/fabiogomes95/hobby-hub" target="_blank">Código-fonte no GitHub</a></p>
   </footer>
 

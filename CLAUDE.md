@@ -1,4 +1,4 @@
-# Hobby Hub
+# Trapiche
 
 Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também é um projeto de estudo: HTML, CSS e, mais tarde, JavaScript puro. Sem framework, sem build e sem dependência.
 
@@ -25,7 +25,7 @@ Site pessoal do Fabio sobre livros, séries, filmes, jogos e músicas. Também �
 - Opinião, nota e status são do Fabio. Nunca inventar.
 - Dado que não foi confirmado fica de fora ou vira comentário no código.
 - Sem letra de música e sem trecho longo de livro. Resumo com palavras próprias e sem spoiler.
-- Capas e imagens virão da API, na fase 4. Não colocar à mão.
+- Capa vem de API, pelo identificador da obra (livro: ISBN na Open Library). Não baixar imagem para o repositório.
 
 ## Antes de concluir
 - Conferir em 360, 768 e 1366 px, sem rolagem horizontal, e navegar só com o teclado.

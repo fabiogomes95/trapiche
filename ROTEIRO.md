@@ -1,4 +1,4 @@
-# Hobby Hub: roteiro de estudos
+# Trapiche: roteiro de estudos
 
 Site pessoal pra estudar desenvolvimento web, montado **pedaço por pedaço**.
 Tema: meus livros, séries, filmes, jogos e músicas.
@@ -59,7 +59,9 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] **CLAUDE.md, DESIGN.md e skill `media-catalog-design`:** regras do projeto e do visual
 - [x] **Primeiro CSS** (feito pelo Claude, comentado): tokens, tema escuro, prateleira 2:3, lista de faixas e ficha que abre
 - [x] HTML reorganizado: `<details>`, grupos com `<h3>` e obras com `<h4>`. As fichas falsas saíram
-- [x] *Capitães da Areia* no grupo "Lendo"
+- [x] *Capitães da Areia*, *As Vantagens de Ser Invisível* e *Grande Sertão: Veredas* no grupo "Lendo"
+- [x] O site mudou de nome: de Hobby Hub para **Trapiche**
+- [x] Capas de 7 livros pela Open Library, com `<img>` e o ISBN, sem JavaScript
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
@@ -95,6 +97,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 | `<details>` / `<summary>` | Bloco que abre e fecha sem JavaScript / a parte sempre visível |
 | `<ol>` | Lista numerada: use quando a ordem importa |
 | `<div>` / `<span>` | Caixas sem significado, só para o CSS (bloco / em linha) |
+| `<img>` | Imagem: `src` é o endereço, `alt` é a descrição |
 | `<cite>` | Título de uma obra citada |
 | `<link rel="stylesheet">` | Liga o arquivo CSS à página |
 | `<meta name="description">` | Resumo do site pro Google e pra prévias de link (não aparece na página) |

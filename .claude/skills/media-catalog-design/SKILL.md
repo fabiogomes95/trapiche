@@ -1,6 +1,6 @@
 ---
 name: media-catalog-design
-description: Direção visual do Hobby Hub, catálogo pessoal de livros, séries, filmes, jogos e músicas. Use antes de criar ou alterar qualquer HTML, CSS, componente, texto de interface ou estado vazio deste projeto, e ao revisar se algo ficou com cara de IA.
+description: Direção visual do Trapiche, catálogo pessoal de livros, séries, filmes, jogos e músicas. Use antes de criar ou alterar qualquer HTML, CSS, componente, texto de interface ou estado vazio deste projeto, e ao revisar se algo ficou com cara de IA.
 ---
 
 # Design de catálogo de mídia

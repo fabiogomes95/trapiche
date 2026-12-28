@@ -1,5 +1,5 @@
 /*
-  Hobby Hub: estilo do site.
+  Trapiche: estilo do site.
   Isto é um comentário em CSS. O navegador ignora.
 
   Uma regra tem três partes:
@@ -249,6 +249,7 @@ footer {
   a ficha cresce para caber, em vez de cortar o nome.
 */
 .capa {
+  position: relative; /* a imagem da capa se posiciona em relação à ficha */
   display: flex;
   flex-direction: column; /* empilha: ano, título, autor */
   aspect-ratio: 2 / 3;
@@ -257,10 +258,26 @@ footer {
   background: var(--superficie);
 }
 
+/*
+  A imagem fica POR CIMA da ficha escrita. Se ela não carregar, a ficha aparece.
+  max-width e max-height = pode encolher até caber, sem cortar nem esticar.
+  bottom: 0 = apoiada na base. left, right e margin auto = no centro.
+  Não use width e height fixos aqui: uma imagem com erro viraria um retângulo
+  vazio em cima do título.
+*/
+.capa img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+}
+
 .capa h4 {
   margin-top: 12px;
   font-size: 18px;
-  hyphens: auto; /* separa sílabas em português, por causa do lang="pt-BR" */
 }
 
 .ano, .autor {

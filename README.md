@@ -1,4 +1,4 @@
-# Hobby Hub
+# Trapiche
 
 Site pessoal sobre meus livros, séries, filmes, jogos e músicas, feito para estudar
 desenvolvimento web um passo de cada vez.
