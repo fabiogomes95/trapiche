@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fundo: o azul de carimbo (acento do tema claro) -->
+  <rect width="512" height="512" fill="#2B4C9B"/>
+  <!-- O trapiche num traço só: telhado, paredes, piso do cais e quatro estacas -->
+  <path fill="#F4F6F2" d="M256 112 400 196V336H420V364H396V412H368V364H314V412H286V364H226V412H198V364H144V412H116V364H92V336H112V196Z"/>
+  <!-- O portão, da cor do fundo -->
+  <path fill="#2B4C9B" d="M184 228H328V336H184Z"/>
+</svg>

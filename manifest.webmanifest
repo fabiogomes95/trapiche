@@ -1,0 +1,16 @@
+{
+  "name": "Trapiche",
+  "short_name": "Trapiche",
+  "description": "Livros, séries, filmes, jogos e músicas que o Fabio guarda.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6E9E5",
+  "theme_color": "#E6E9E5",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

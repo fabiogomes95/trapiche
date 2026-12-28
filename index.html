@@ -43,6 +43,19 @@
     É ele que tira o site da "cara de documento".
   -->
   <link rel="stylesheet" href="style.css">
+
+  <!--
+    Ícones: o SVG aparece na aba do navegador. O apple-touch-icon é o do iPhone.
+    manifest = a "certidão" do app: diz ao celular o nome, o ícone e as cores
+    quando você instala o site na tela inicial.
+  -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- theme-color = cor da barra do celular em cada tema. São os valores de --fundo. -->
+  <meta name="theme-color" content="#E6E9E5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E2321" media="(prefers-color-scheme: dark)">
 </head>
 
 <!--
@@ -1218,7 +1231,7 @@
     -->
     <!-- Crédito de quem fornece as capas. -->
     <p>Capas: <a href="https://openlibrary.org" target="_blank">Open Library</a> (livros) e <a href="https://coverartarchive.org" target="_blank">Cover Art Archive</a> (discos)</p>
-    <p><a href="https://github.com/fabiogomes95/hobby-hub" target="_blank">Código-fonte no GitHub</a></p>
+    <p><a href="https://github.com/fabiogomes95/trapiche" target="_blank">Código-fonte no GitHub</a></p>
   </footer>
 
 </body>

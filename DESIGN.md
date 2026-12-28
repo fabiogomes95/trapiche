@@ -24,7 +24,7 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 | `--acento` | `#2B4C9B` | `#9DB4EA` | Link, foco e, depois, em andamento, favorito e nota (10%) |
 
 - Texto, apoio e acento passam de 5,9:1 nas duas superfícies. `--controle` passa de 3,5:1.
-- Cor nova entra nos dois temas.
+- Cor nova entra nos dois temas. Se mudar `--fundo`, mude também o `theme-color` no HTML e o `manifest.webmanifest`.
 - Status é sempre texto. A cor reforça, nunca explica sozinha.
 
 ## 3. Tipografia
@@ -57,6 +57,7 @@ Arquivo e ficha catalográfica: cartolina acinzentada, linha fina, texto de máq
 - **Em andamento (`.andamento`):** borda no acento, sempre com o grupo ou o status em texto.
 - **Faixas (`.faixas`):** músicas. `<ol>` na fita, `<ul>` nas avulsas. A faixa aberta mostra a capa do disco em 1:1, com até 176px.
 - **Ficha aberta (`.dados`):** rótulo e valor lado a lado, com o status primeiro.
+- **Ícone (`icones/icone.svg`):** o armazém sobre as estacas do cais, claro sobre o azul do acento. Mudou o SVG, gere os PNG de novo.
 - **Vazio (`.vazio`):** uma frase.
 - Abrir e fechar é `<details>` nativo. Só uma ficha por grupo fica aberta.
 

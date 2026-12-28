@@ -63,6 +63,7 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 - [x] O site mudou de nome: de Hobby Hub para **Trapiche**
 - [x] Capas de 7 livros pela Open Library, com `<img>` e o ISBN, sem JavaScript
 - [x] Capas dos discos nas 17 músicas, pelo Cover Art Archive
+- [x] Ícone próprio e `manifest.webmanifest`, para instalar o site como app no celular
 
 ### Como estamos trabalhando
 - **Eu escrevo a lógica** (as tags). O Claude **revisa e dá dicas**, sem entregar a resposta pronta.
@@ -131,8 +132,8 @@ As regras para o Claude estão no [CLAUDE.md](CLAUDE.md), e as do visual, no [DE
 
 **Primeira vez no computador novo** (baixa o projeto):
 ```bash
-git clone https://github.com/fabiogomes95/hobby-hub.git
-cd hobby-hub
+git clone https://github.com/fabiogomes95/trapiche.git
+cd trapiche
 ```
 
 **Toda vez antes de começar** (pega o que foi feito no outro PC):
